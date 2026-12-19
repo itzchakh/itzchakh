@@ -1,0 +1,38 @@
+{
+  "_note": "Gemini TTS voices per speaker for the film. 'pron' replaces words only in the text sent to TTS (subtitles keep the plain spelling). Same speaker at different ages = separate keys.",
+  "voices": {
+    "קריינות": {"voice": "Charon", "style": "Read this in Hebrew as a warm, deep, unhurried storyteller for a family drama film about the Holocaust and its survivors. Restrained, never melodramatic. Gentle pauses at commas."},
+    "זלמן": {"voice": "Alnilam", "style": "Read this in Hebrew as a gentle Jewish goldsmith, about 35, soft-spoken, loving, with a faint Yiddish warmth."},
+    "זלמן הזקן": {"voice": "Algenib", "style": "Read this in Hebrew as a very old man, about 90, gravelly, trembling with emotion; frantic when searching, broken and awed when he recognizes his daughter."},
+    "פרידה": {"voice": "Sulafat", "style": "Read this in Hebrew as a young mother, about 30, quiet and determined; whispering when she speaks to the baby; desperate screaming in the struggle scene."},
+    "שרה הקטנה": {"voice": "Leda", "style": "Read this in Hebrew as a little girl, 5 to 7 years old, curious and trusting."},
+    "שרה": {"voice": "Erinome", "style": "Read this in Hebrew as a woman of about 63, panicked at first, then barely whispering in disbelief."},
+    "אישה בקרון": {"voice": "Gacrux", "style": "Read this in Hebrew as an exhausted older woman in a crowded dark train car, kind, whispering."},
+    "ונדה": {"voice": "Vindemiatrix", "style": "Read this in Hebrew as a poor village woman, about 35, grieving, tender, with quiet resolve; very weak and old in the deathbed lines."},
+    "זופיה": {"voice": "Achernar", "style": "Read this in Hebrew as a hard, practical village woman, about 40, frightened and harsh."},
+    "זופיה הזקנה": {"voice": "Achernar", "style": "Read this in Hebrew as the same woman now about 85, slow, hoarse, guilty, unburdening a secret on the phone."},
+    "אניה הקטנה": {"voice": "Laomedeia", "style": "Read this in Hebrew as a 6-year-old girl, innocent and curious."},
+    "אניה": {"voice": "Kore", "style": "Read this in Hebrew as a capable pediatrician in her 40s, composed, shaken to the core; tender when reading the letters."},
+    "חיה": {"voice": "Kore", "style": "Read this in Hebrew as the same woman, now in her 50s, calm and warm, decisive in the emergency, overwhelmed at the reunion."},
+    "דוד": {"voice": "Schedar", "style": "Read this in Hebrew as a kind husband and teacher, about 60, gently humorous; alarmed after the explosion."},
+    "מנדי": {"voice": "Puck", "style": "Read this in Hebrew as a cheerful young yeshiva student, about 22, warm and a little humorous."},
+    "יוסף": {"voice": "Achird", "style": "Read this in Hebrew as a thoughtful young yeshiva student, about 24, careful and kind."},
+    "פקידת הקליטה": {"voice": "Autonoe", "style": "Read this in Hebrew as a busy but kind airport absorption clerk."},
+    "אחות ראשית": {"voice": "Despina", "style": "Read this in Hebrew as a brisk, friendly head nurse."},
+    "אחות": {"voice": "Despina", "style": "Read this in Hebrew as a trauma nurse in a chaotic emergency room, firm and urgent."},
+    "חובש": {"voice": "Fenrir", "style": "Read this in Hebrew as an urgent, focused paramedic at a bombing scene."},
+    "פריידי": {"voice": "Zephyr", "style": "Read this in Hebrew as a 12-year-old girl, shaken but brave."}
+  },
+  "pron": {
+    "מיידעלע": "מֵיידֶעלֶע",
+    "חיה'לה": "חַיָּה'לֶה",
+    "שרה'לה": "שָׂרָה'לֶה",
+    "פריידי'לה": "פְרֵיידִי'לֶה",
+    "יוסל'ה": "יוֹסְל'ֶה",
+    "חיה": "חַיָּה",
+    "סבארו": "סְבָּארוֹ",
+    "ונדה": "וַונְדָּה",
+    "זופיה": "זוֹפְיָה",
+    "אניה": "אַנְיָה"
+  }
+}
