@@ -9,3 +9,6 @@ production/rough/subs.srt
 
 # over GitHub 100MB limit; the .flac next to it is identical
 hasharsheret/timeline/narration_master.wav
+
+# per-shot voices; embedded in grok/forms, rebuilt by grok/build.py
+hasharsheret/grok/batches/

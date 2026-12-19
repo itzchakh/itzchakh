@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#23211d;--mut:#6d675d;--line:#dcd7cd;--accent:#0f6d6a;--ok:#2d7a4b;--fix:#9a6206;--rep:#b23a2e;--okb:#e3f1e8;--fixb:#f9eed8;--repb:#f8e3df;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#191816;--card:#24221f;--ink:#efece6;--mut:#a9a297;--line:#3b3833;--accent:#4fc0ba;--ok:#6cc28f;--fix:#e2ad4f;--rep:#ee8275;--okb:#20352a;--fixb:#3a2f19;--repb:#3f2420;--on:#10201f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:0}h3{font-size:15px;margin:12px 0 4px}
+.sub,.hint{color:var(--mut);margin:0 0 12px}.hint{font-size:14px;margin:2px 0 8px}
+.panel,.shot,.scene{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.scene{margin-top:28px;border-top:4px solid var(--accent)}
+.shot{border-inline-start:5px solid var(--line)}.shot.ok{border-inline-start-color:var(--ok)}.shot.fix{border-inline-start-color:var(--fix)}.shot.replace{border-inline-start-color:var(--rep)}.shot.off .body,.shot.off .more{display:none}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:7px;padding:7px 13px;font:inherit;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.main{background:var(--accent);color:var(--on)}.status{color:var(--mut);font-size:14px}.over{color:var(--rep);font-weight:700}
+.num{font-size:22px;font-weight:800;direction:ltr}.ttl{font-weight:700;flex:1 1 260px}.tag{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:1px 9px;color:var(--mut)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}figure{margin:0}figcaption{font-size:13px;color:var(--mut);margin-top:3px;overflow-wrap:anywhere}
+.slot{aspect-ratio:16/9;width:100%;border-radius:6px;display:block;object-fit:cover}.empty{border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mut);font-size:14px;padding:6px}
+img.slot{cursor:zoom-in}.refs{display:flex;gap:6px;flex-wrap:wrap}.refs figure{width:128px}.refs img{width:100%;border-radius:5px;display:block;cursor:zoom-in}.refs figcaption{direction:ltr;font-size:11.5px}
+.line{margin:0 0 6px;padding-inline-start:10px;border-inline-start:3px solid var(--line)}.line.sync{border-color:var(--accent)}.line small{color:var(--mut)}
+textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:7px;padding:8px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea.en{direction:ltr;text-align:left;font:13.5px/1.5 Consolas,monospace;min-height:180px}#master{min-height:340px}
+select{font:inherit;font-size:14.5px;padding:5px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.seg{display:flex;gap:6px;margin:8px 0}.seg label{flex:1;text-align:center;border:1px solid var(--line);border-radius:7px;padding:7px 4px;cursor:pointer;font-size:14.5px}.seg input{position:absolute;opacity:0}.seg label:has(input:focus-visible){outline:2px solid var(--accent)}
+.seg .ok.on{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:700}.seg .fix.on{background:var(--fixb);border-color:var(--fix);color:var(--fix);font-weight:700}.seg .replace.on{background:var(--repb);border-color:var(--rep);color:var(--rep);font-weight:700}
+.flags{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin-bottom:8px}audio{width:100%;height:38px;margin:4px 0}details{margin-top:8px}summary{cursor:pointer;color:var(--accent)}
+#big{position:fixed;inset:0;background:#000d;display:none;z-index:9;overflow:auto;cursor:zoom-out}#big img{display:block;margin:auto;width:max(100%,900px);max-width:none}
+ol.imgs{direction:ltr;text-align:left;columns:3 220px;font:14px/1.7 Consolas,monospace;margin:8px 0;padding-inline-start:30px}.missing{color:var(--mut)}
+@media (max-width:820px){.body{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div class="wrap">
+<h1 id="h"></h1><p class="sub" id="sub"></p>
+<div class="bar"><div class="row"><button class="btn main" id="cpMaster">העתקת הפרומפט מאסטר</button><button class="btn" id="cpNotes">העתקת התיקונים שלי</button><span class="status" id="count"></span><span class="status" id="saved" role="status"></span></div></div>
+<div class="panel" id="outbox" hidden><textarea id="out" readonly aria-label="הטקסט להעתקה"></textarea></div>
+<div class="panel"><h2>פרומפט מאסטר לסוכן של גרוק</h2><p class="hint">נבנה לבד מכל השוטים המסומנים למטה. מצרפים לגרוק את התמונות שברשימה, בשמות האלה, ומדביקים.</p>
+<ol class="imgs" id="imgs"></ol><textarea class="en" id="master" readonly aria-label="פרומפט מאסטר"></textarea></div>
+<div class="panel"><b>הערות לכל המנה</b><textarea id="gn" aria-label="הערות לכל המנה"></textarea></div>
+<div id="list"></div></div><div id="big"><img alt=""></div>
+<script>
+const D=__DATA__,NL='\n',LABEL={ok:'תקין',fix:'תיקון',replace:'להחליף'},FLAGS=['פריים פותח','פריים סוגר','דמות לא עקבית','תנועה','מצלמה','תאורה','דיבור','אורך'];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let state={};try{state=JSON.parse(localStorage.getItem(D.key)||'{}')}catch(e){}
+state.shots=state.shots||{};state.scenes=state.scenes||{};
+const st=s=>Object.assign({on:true,status:'',flags:[],note:'',prompt:s.prompt,last:s.last},state.shots[s.id]||{});
+function put(s,f){const x=state.shots[s.id]||{};f(x);state.shots[s.id]=x;save();refresh()}
+function save(){try{localStorage.setItem(D.key,JSON.stringify(state));$('saved').textContent='נשמר'}catch(e){$('saved').textContent='אין שמירה אוטומטית כאן: העתק לפני שסוגרים'}}
+const png=k=>k+'.png',active=()=>D.shots.filter(s=>st(s).on);
+function images(list){const o=[];list.forEach(s=>{const l=st(s).last;[s.id+'_first',l].forEach(k=>{if(k&&!o.includes(k))o.push(k)})});return o}
+function shotText(s){const x=st(s);return `=== SHOT ${s.id} | ${s.sec} seconds`+NL+`First frame: ${png(s.id+'_first')}`+NL+(x.last?`Last frame: ${png(x.last)}`:'Last frame: none (first frame only)')+NL+x.prompt}
+function master(list){const im=images(list);if(!list.length)return '';
+ return `You are my animation agent for a 3D Pixar-style animated film. This is batch ${D.n} of ${D.total}. I attached ${im.length} images; the file names are the key: ${im.map(png).join(', ')}.
+
+TASK
+Make ${list.length} separate image-to-video clip${list.length>1?'s':''}, one per shot below, in this order. 16:9, highest available quality, the exact length written for each shot. Do not merge shots, do not skip shots, do not add cuts inside a shot. Work through the whole list without stopping to ask. Name or title each clip by its shot number.
+
+FIRST AND LAST FRAME
+Each clip starts exactly on its first frame and ends exactly on its last frame. Use both images as locked start and end frames, so the face, age, clothing, props and colors stay identical from beginning to end. The same image may be the last frame of one shot and the first frame of another: that is intentional. The movement between them is natural and continuous, never a morph or a dissolve.
+
+RULES FOR EVERY SHOT
+- Stylized 3D Pixar look, exactly like the images. Keep the exact faces, beards, hair coverings, clothing and colors. No new people, no new objects.
+- Dialogue is spoken in HEBREW, only the words in quotes, word for word, at the times written. The voice is heard only, never written on screen. Only the named character moves the lips; everyone else keeps a closed mouth.
+- No narrator, no background music. Natural ambient sound and effects only. Narration, off-screen voices and final voices are added in editing.
+- No text, letters, subtitles or captions anywhere.
+- No crosses, churches, domes or religious symbols. No physical contact between men and women. No blood or wounds.
+- Realistic, restrained acting. Hands have five fingers and move naturally.
+
+SHOTS
+${list.map(shotText).join(NL+NL)}
+
+When you finish, list the shot numbers you made and any shot that failed.`}
+function copy(t){$('out').value=t;navigator.clipboard.writeText(t).then(()=>{$('saved').textContent='הועתק'}).catch(()=>{$('outbox').hidden=false;$('out').focus();$('out').select();document.execCommand&&document.execCommand('copy');$('saved').textContent='אם לא הועתק, סמן את הטקסט בתיבה והעתק'})}
+function pic(k,label){const own=k&&D.frames[k];return `<figure>${own?`<img class="slot" src="${own}" alt="${label}">`:`<div class="slot empty">${k?'עוד לא נוצרה תמונה':'בלי פריים סוגר'}</div>`}<figcaption><b>${label}</b><br><span dir="ltr">${k?png(k):''}</span></figcaption></figure>`}
+function lastOptions(s,x){const same=D.shots.filter(o=>o.id!==s.id).map(o=>[o.id+'_first','הפותח של '+o.id]);const all=[[s.id+'_last','פריים סוגר משלו'],...same];if(!all.some(a=>a[0]===s.last))all.push([s.last,'הפותח של '+s.last.slice(0,5)+' (מהמנה הבאה)']);all.push(['','בלי פריים סוגר']);
+ return all.map(([v,t])=>`<option value="${v}" ${x.last===v?'selected':''}>${t}</option>`).join('')}
+function card(s){const x=st(s),c=document.createElement('section');c.className='shot '+x.status+(x.on?'':' off');
+ c.innerHTML=`<div class="row"><span class="num">${s.id}</span><span class="ttl">${esc(s.he)}</span><span class="tag">קליפ ${s.sec} שנ', בסרט ${s.film}</span>${s.talks?'<span class="tag">ליפסינק</span>':''}<label><input type="checkbox" class="inc" ${x.on?'checked':''}> כלול במנה</label></div>
+ <div class="body"><div><div class="pair"></div>
+ <h3>פריים סוגר</h3><select class="last" aria-label="פריים סוגר לשוט ${s.id}">${lastOptions(s,x)}</select>
+ <div class="row" style="margin-top:8px"><button class="btn f1">פרומפט לפריים הפותח</button><button class="btn f2">פרומפט לפריים הסוגר</button></div>
+ <details><summary>רפרנסים לצרף ב־ChatGPT (${s.refs.length})</summary><div class="refs">${s.refs.map(r=>`<figure><img src="${D.refs[r]}" alt="${r}"><figcaption>${r}</figcaption></figure>`).join('')}</div></details></div>
+ <div>${s.lines.length?'<h3>קול</h3>'+s.lines.map(l=>`<p class="line ${l.kind==='ליפסינק'?'sync':''}"><b>${l.who}:</b> ${esc(l.text)}<br><small>${l.kind}, <span dir="ltr">${l.at.toFixed(1)}-${l.end.toFixed(1)}</span> שנ'</small></p>`).join('')+`<audio controls preload="none" src="${s.audio}"></audio><a class="btn" download="${s.id}.mp3" href="${s.audio}">הורדת הקול לליפסינק</a>`:'<h3>שוט שקט</h3><p class="hint">בלי דיבור, רק צליל סביבה.</p>'}
+ <div class="seg">${['ok','fix','replace'].map(k=>`<label class="${k} ${x.status===k?'on':''}"><input type="radio" name="s${s.id}" value="${k}" ${x.status===k?'checked':''}>${LABEL[k]}</label>`).join('')}</div>
+ <div class="flags">${FLAGS.map(f=>`<label><input type="checkbox" value="${f}" ${x.flags.includes(f)?'checked':''}> ${f}</label>`).join('')}</div>
+ <textarea class="note" aria-label="הערה לשוט ${s.id}" placeholder="מה לתקן בשוט הזה?">${esc(x.note)}</textarea></div></div>
+ <div class="more"><h3>פרומפט ההנפשה של השוט (אפשר לערוך, המאסטר מתעדכן)</h3><textarea class="en pr" aria-label="פרומפט הנפשה ${s.id}">${esc(x.prompt)}</textarea><div class="row" style="margin-top:6px"><button class="btn one">העתקת השוט הזה לבד</button><button class="btn rst">חזרה לנוסח המקורי</button></div></div>`;
+ const q=k=>c.querySelector(k),pair=()=>{const y=st(s);q('.pair').innerHTML=pic(s.id+'_first','פותח')+pic(y.last,'סוגר')};pair();
+ q('.inc').onchange=e=>{put(s,y=>y.on=e.target.checked);c.classList.toggle('off',!e.target.checked)};
+ q('.last').onchange=e=>{put(s,y=>y.last=e.target.value);pair()};
+ q('.f1').onclick=()=>copy(s.first);q('.f2').onclick=()=>copy(s.lastPrompt);q('.one').onclick=()=>copy(master([s]));
+ q('.pr').oninput=e=>put(s,y=>y.prompt=e.target.value);q('.rst').onclick=()=>{put(s,y=>{delete y.prompt});q('.pr').value=s.prompt};
+ q('.note').oninput=e=>put(s,y=>y.note=e.target.value);
+ c.querySelectorAll('.seg input').forEach(i=>i.onchange=()=>{put(s,y=>y.status=i.value);c.className='shot '+i.value;c.querySelectorAll('.seg label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked))});
+ c.querySelectorAll('.flags input').forEach(i=>i.onchange=()=>put(s,y=>y.flags=[...c.querySelectorAll('.flags input:checked')].map(e=>e.value)));
+ return c}
+function refresh(){const a=active(),im=images(a);$('master').value=master(a);$('imgs').innerHTML=im.map(k=>`<li class="${D.frames[k]?'':'missing'}">${png(k)}</li>`).join('');
+ $('count').innerHTML=`${a.length} שוטים, <span class="${im.length>D.max?'over':''}">${im.length} מתוך ${D.max} תמונות</span>`}
+function notes(){let t=`תיקונים: מנה ${D.n}, ${D.title}`+NL;if(state.general)t+='הערות לכל המנה: '+state.general+NL;
+ D.scenes.forEach(c=>{const n=state.scenes[c.i];t+=NL+`סצנה: ${c.title}`+(n?' | '+n:'')+NL;D.shots.filter(s=>s.scene===c.i).forEach(s=>{const x=st(s);
+  t+=`${s.id} [${x.on?(LABEL[x.status]||'לא סומן'):'הוצא מהמנה'}]`+(x.flags.length?' ('+x.flags.join(', ')+')':'')+(x.note?': '+x.note:'')+NL;
+  if(x.last!==s.last)t+=`   פריים סוגר שונה ל: ${x.last||'בלי'}`+NL;if(x.prompt!==s.prompt)t+='   פרומפט חדש: '+x.prompt.replace(/\n/g,' / ')+NL})});return t}
+$('h').textContent=`מנה ${D.n}: ${D.title}`;$('sub').textContent=`פרק ${D.chapter}. מנה ${D.n} מתוך ${D.total}. סצנות בטופס: ${D.scenes.map(s=>s.title).join(', ')}.`;
+D.scenes.forEach(c=>{const h=document.createElement('section');h.className='scene';h.innerHTML=`<div class="row"><h2 style="flex:1">סצנה: ${esc(c.title)}</h2><button class="btn">העתקת הסצנה לבד</button></div><p class="hint">תאורה: ${esc(c.light)}</p><textarea aria-label="הערה לסצנה" placeholder="הערה לכל הסצנה">${esc(state.scenes[c.i]||'')}</textarea>`;
+ h.querySelector('button').onclick=()=>copy(master(active().filter(s=>s.scene===c.i)));h.querySelector('textarea').oninput=e=>{state.scenes[c.i]=e.target.value;save()};$('list').appendChild(h);
+ D.shots.filter(s=>s.scene===c.i).forEach(s=>$('list').appendChild(card(s)))});
+$('gn').value=state.general||'';$('gn').oninput=()=>{state.general=$('gn').value;save()};
+$('cpMaster').onclick=()=>copy($('master').value);$('cpNotes').onclick=()=>copy(notes());
+document.addEventListener('click',e=>{if(e.target.matches('img.slot,.refs img')){$('big').firstChild.src=e.target.src;$('big').style.display='block'}});
+$('big').onclick=()=>$('big').style.display='none';document.addEventListener('keydown',e=>{if(e.key==='Escape')$('big').style.display='none'});
+refresh();
+</script></body></html>

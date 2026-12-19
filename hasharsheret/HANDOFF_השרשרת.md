@@ -25,5 +25,7 @@
 - **חיתוך:** `split_sessions.py` חותך לפי אורך בלבד, והחליף שורות ב־13 סשנים אף שהדפיס ALL GOOD. הם נחתכו מחדש עם `production/recut_by_words.py` (תמלול מקומי). מי שמריץ שוב את `split_sessions.py` צריך להריץ אחריו: `python production/recut_by_words.py --in hasharsheret/downloads --out hasharsheret/audio_lines --sessions hasharsheret/tts_sessions/sessions.json --script hasharsheret/script.txt 3 6 7 9 20 23 24 25 26 27 31 35 36`
 - **ציר זמן:** `timeline/`, 19:13 דקות דיבור רצוף (64% דיאלוג), לפני שוטים שקטים. הקובץ `narration_master.wav` גדול מדי ל־GitHub, ולכן בריפו יש `narration_master.flac` זהה.
 - **ChatGPT:** שני הפרויקטים פתוחים עם ההנחיות ו־`_common_bible.txt`.
-- **רפרנסים:** חמשת דפי הליבה (★) ב־`refs/` **אושרו** והועלו למקורות של שני הפרויקטים. דף 6 (`REF_rozi_v1.png`) נוצר ו**ממתין לאישור**. הבא בתור: דף 7 ב־`reference_requests.txt`.
+- **רפרנסים:** כל 24 הדפים נוצרו ב־`refs/`. דפים 1–5 (★) **אושרו**. דפים 6–24 **ממתינים לאישור** בטופס `review/טופס_תיקונים_רפרנסים_1.html` (נבנה מ־`production/make_ref_review_form.py`). בשימוש: `REF_chaya_ages_v2` ו־`REF_wanda_zofia_old_v2`, לא v1.
+- **מנות גרוק:** `grok/forms/` הוא טופס לכל מנה: עד 14 תמונות, פרומפט מאסטר, וכרטיס לכל סצנה ושוט. לכל שוט פריים פותח ופריים סוגר, והסוגר הוא לפעמים הפותח של שוט אחר. התוכן ב־`grok/chapters/*.txt` (קובץ לפרק), הדמויות ב־`grok/cast.txt`. אחרי שינוי או אחרי שמירת תמונות ב־`grok/frames/` (בשמות כמו `01-03_first.png`): `python -X utf8 hasharsheret/grok/build.py [מספרי מנות]`.
+- **שינוי בימוי שלי שמחכה לאישור:** בפרק 2 (שוט 02-08) השומר לא מושך את פרידה בצווארון, כי זה מגע בין גבר לאישה. הנשים בקרון דוחקות אותה פנימה.
 - **תיקון ידני אחד:** ב־`downloads/35.wav`, שורה 196 היא 29.06–32.44 ושורה 197 היא 33.10–33.81 (הסקריפט מצרף את ה"הא" לשורה 197).

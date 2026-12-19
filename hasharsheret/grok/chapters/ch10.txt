@@ -1,0 +1,15 @@
+10 | אניה גדלה
+= הכפר | LOC_hut_v1 | snow blue outside, warm stove light inside, then bright summer sun | שלג כחלחל בחוץ, אור תנור חם בפנים, ואז שמש קיץ
+- ונדה עם אניה הפעוטה בשלג. | wanda | wide shot of the village in snow, Wanda pulling a small wooden sled with a bundled dark-eyed toddler, neighbors looking from behind a fence | Lateral tracking with the sled, left to right. The toddler catches snowflakes, two neighbors whisper and turn away | 89
+- ונדה תופרת לה שמלה ויושבת לידה בלילה. | wanda,ania6 | medium shot by lamplight: Wanda sewing a small flowered dress beside the bed where little Ania sleeps with a cloth on her forehead | Slow dolly in. The needle moves, Wanda stops to change the cloth on the girl's forehead and strokes her hair | 90
+- אניה שואלת על העיניים. | ania6 | medium close-up of little Ania in a summer field, looking up, hand-held mirror in her lap | Static camera. She looks into the small mirror, then up, and asks seriously | 91
+- ונדה: עיניים שראו משהו. | wanda | medium close-up of Wanda in the sunny field braiding a straw ribbon | Very slow push-in. Her hands stop, she thinks, and answers tenderly | 92
+- ראו מה? | ania6 | close-up of little Ania, wide dark eyes | Static camera. She leans closer and asks | 93
+- שמישהו אוהב אותך כל כך. | wanda | close-up of Wanda, wind in her kerchief, eyes wet | Very slow push-in. She answers, her voice almost breaks, she smiles for the girl | 94
+= קרקוב | LOC_krakow_v1 | honey-colored city daylight, dusty warm interiors | אור עיר בגוון דבש, פנים חמים ומאובקים
+- עוברות לקרקוב. ונדה תופרת. | wanda55 | medium wide shot of a small Krakow apartment, Wanda at a black sewing machine by the window, a schoolgirl's satchel and books on the table | Slow lateral dolly. The wheel of the machine turns, cloth moves under the needle, light slowly changes from morning to evening | 95
+- הקופסה נכנסת מתחת לקרש החדש. | wanda55 | close-up low on the floor under the window: Wanda's hands lowering a small closed tin box under a floorboard | Static camera. The box goes down, the board is pressed closed, her palm rests on it for a moment | 96
+- אניה רצה במדרגות עם מכתב. | ania19 | low angle up an old staircase, Ania running up with a blank letter in her hand, dress and hair moving | Camera cranes up with her. She runs two steps at a time, laughing without words | 
+- קיבלו אותי! | ania19 | medium close-up of Ania in the apartment doorway, out of breath, holding the letter | Handheld, happy. She bursts in and shouts the news, waves the letter | 97
+- ונדה: ידעתי. | wanda55 | close-up of Wanda at the sewing machine looking up, proud | Very slow push-in. She takes off her thimble, speaks slowly, looks at the girl's hands | 98
+- אניה רופאה, מכסה ילד. | ania35 | medium shot of Ania in a white coat in the sunny children's ward, bending over a small boy's bed | Slow dolly in. She smiles, pulls the blanket up over the child, and the child closes his eyes | 99

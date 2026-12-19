@@ -1,0 +1,18 @@
+04 | הכיס והשרשרת
+= המעיל נפתח | LOC_kitchen_v1 | warm morning window light, slightly softer and lower | אור בוקר חם מהחלון, מעט רך יותר
+- פרידה עוטפת את התינוקת בתוך המעיל וחושבת על כיס. | frida,baby,coat | medium shot of Frida standing in the open grey coat, the baby wrapped inside against her heart on the satin lining | Slow push-in. She closes the coat side over the baby, opens it again, touches the lining over her heart, and speaks as she understands | 29
+- רוזי: אף אחד לא יידע. | rozi | close-up of Rozi, whispering | Static camera. She looks at the closed coat, then up, and whispers | 30
+- פרידה מתגעגעת לשרה. | frida,baby,coat | medium close-up of Frida looking toward the window, the baby asleep inside the coat | Static camera. She looks out of the window, speaks, lays her cheek on the baby's bonnet | 31
+- רוזי מרגיעה אותה. | rozi | medium close-up of Rozi threading a needle | Static camera. She threads the needle, speaks without fully believing it, looks up | 32
+- פרידה: אין רכבת בלי אישור. | frida,coat | medium close-up of Frida sitting down with the coat on her knees, lining open | Slow push-in. She smooths the lining with her palm while speaking, stops at the last word | 33
+- פרידה נוגעת בשרשרת שעל צוואר התינוקת. רוזי שואלת על זלמן. | frida,baby,neck | insert close-up: Frida's fingertips touching the small gold flower pendant on the baby's chest, back side hidden | Macro slow push-in. The pendant rises and falls with the baby's breath, gold light slides over the flower | o34
+- פרידה מספרת על המכתב. | frida,baby | close-up of Frida looking down at the pendant, eyes shining | Static camera. She speaks quietly, tries to smile on the last words | 35
+= פלאשבק: חורף, לאור מנורה | LOC_kitchen_v1 | warm amber oil-lamp light in a dark winter night, gold sparks, snow outside the window | אור ענבר של מנורת נפט בליל חורף, ניצוצות זהב
+- זלמן חורט ליד השולחן ומסיים. | zalman,neck | medium shot of Zalman bent over the same kitchen table at night with a fine engraving tool, lamp beside him, gold dust on the cloth | Slow dolly in. He makes one last tiny stroke, blows the gold dust away, lifts the pendant to the lamp and speaks | 36
+- פרידה מבינה שזו הטבעת. | frida | close-up of Frida in lamplight, looking down at the pendant on the cloth | Static camera. She looks at the pendant, then at his bare finger off screen, and speaks with a breaking voice | 37
+- זלמן: טבעת שומרת על זיכרון. | zalman | close-up of Zalman, lamp glow in his eyes | Very slow push-in. He speaks slowly, with a small smile | 38
+- זלמן מסביר מה חרט. | zalman,neck | medium close-up of Zalman holding the pendant by its thin chain, the engraved back turned away from us | Static camera. He listens to the question, turns the pendant in the light, and answers | o39 40a
+- התליון בתקריב. | neck | macro of the small oval gold pendant turning on its chain above the table, only the flower side visible | The pendant turns slowly left and right without showing its back, lamp light glides over the engraved flower and leaf | o40b
+- פרידה: שתחיה. | frida | close-up of Frida, a tear and a smile | Very slow push-in. She says the name, then speaks almost as a prayer | 41
+= חזרה לבוקר | LOC_kitchen_v1 | warm morning window light | אור בוקר חם
+- פרידה תופרת את הכיס. התינוקת ישנה. | frida,rozi,baby,coat | wide shot: Frida sewing the dark lining with needle and thread, Rozi on the right holding the coat open, the baby asleep in the cradle by the window | Slow dolly out. The needle goes in and out, Rozi holds the cloth, the baby breathes in her sleep |

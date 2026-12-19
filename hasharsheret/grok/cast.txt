@@ -1,0 +1,32 @@
+# key | שם בתסריט | english name | ref | side | look | voice
+frida | פרידה | Frida | REF_frida_v1 | left | about 30, oval tired luminous face, dark-brown almond eyes, small beauty mark under her left eye, dark-blue headscarf covering all her hair, plain dark-green wool dress with white collar | warm, low, tired young woman
+baby | - | baby Chaya | REF_frida_v1 | center | three-month-old baby, dark-brown eyes, tiny beauty mark under the left eye, cream knitted bonnet | 
+rozi | רוזי | Rozi | REF_rozi_v1 | right | about 35, freckled round face, mustard-yellow headscarf covering all her hair, modest house dress | quick, warm, worried woman
+boy | - | Rozi's son | REF_rozi_v1 | right | 8-year-old red-haired freckled boy, cap, slightly oversized jacket, bamboo fishing rod | 
+zalman | זלמן | Zalman | REF_zalman_young_v1 | right | about 35, short dark-brown beard, kind deep-set eyes, black cloth cap, strong careful goldsmith's hands | soft, deep, gentle man
+wanda | ונדה | Wanda | REF_wanda_v1 | left | about 35, broad soft face, light-blue eyes, straw-blond hair in a low bun under a faded brown kerchief, patched brown wool skirt, grey cardigan | soft, slow village woman
+wanda55 | ונדה | Wanda at 55 | REF_wanda_zofia_old_v2 | left | 55, broad soft face with gentle wrinkles, light-blue eyes, greying blond hair under a brown kerchief, grey cardigan | soft, older, proud woman
+wanda80 | ונדה | Wanda at 80 | REF_wanda_zofia_old_v2 | left | 80, small and frail, light-blue eyes, white hair under a brown kerchief, deep soft wrinkles | very weak, breathy old woman
+zofia | זופיה | Zofia | REF_zofia_v1 | right | about 40, thin, sharp-featured, narrow grey eyes, hard mouth, black kerchief, dark-brown peasant clothes | hard, sharp, hushed woman
+zofia85 | זופיה הזקנה | Zofia at 85 | REF_wanda_zofia_old_v2 | left | 85, bent, deeply lined face, narrow grey eyes, grey-white hair under a black kerchief, dark-brown clothes | cracked, dry old woman
+carwoman | אישה בקרון | the older woman in the car | REF_extras_az_v1 | right | about 60, lined face, dark shawl over her hair, worn coat | hoarse, exhausted older woman
+prisoner | אסיר | the prisoner | REF_extras_az_v1 | right | gaunt man in a striped uniform and striped cap | urgent whisper, man
+sarah6 | שרה הקטנה | little Sarah | REF_sarah_child_v1 | left | 6 years old, dark braids, dark-brown eyes, blue dress, small oval gold pendant | small clear girl's voice
+aunt | - | Frida's sister | REF_sarah_child_v1 | left | about 35, resembles Frida, grey headscarf covering all her hair, worn coat | 
+ania6 | אניה הקטנה | little Ania | REF_chaya_ages_v2 | right | 6 years old, dark braids, dark-brown almond eyes, beauty mark under her left eye, flowered dress and beige cardigan | curious small girl
+ania19 | אניה | Ania at 19 | REF_chaya_ages_v2 | right | 19, wavy dark-brown hair to the shoulders, dark-brown almond eyes, beauty mark under her left eye, modest long-sleeved blue dress | bright, breathless young woman
+ania35 | אניה | Ania at 35 | REF_chaya_ages_v2 | right | 35, dark hair pinned in a low bun, dark-brown almond eyes, beauty mark under her left eye, white doctor's coat over a blue dress, stethoscope | calm warm woman
+ania45 | אניה | Ania at 45 | REF_chaya_ages_v2 | right | 45, dark hair greying at the temples pinned up, dark-brown almond eyes with fine lines, beauty mark under her left eye, modest dark clothes | calm, intelligent, moved woman
+chaya45 | חיה | Chaya at 45 | REF_chaya_ages_v2 | right | 45, dark hair greying at the temples pinned up, dark-brown almond eyes with fine lines, beauty mark under her left eye, modest dark clothes | calm, intelligent, moved woman
+chaya47 | חיה | Chaya at 47 | REF_chaya_ages_v2 | right | 47, olive-green headscarf covering all her hair, dark-brown almond eyes with fine lines, beauty mark under her left eye, modest long-sleeved dark dress | calm, intelligent, warm woman
+chaya57 | חיה | Chaya at 57 | REF_chaya_ages_v2 | right | 57, olive-green headscarf covering all her hair, dark-brown almond eyes, beauty mark under her left eye, modest long-sleeved olive dress | calm, warm, steady woman
+david | דוד | David | REF_david_v1 | left | about 60, trimmed grey beard, black kippah, glasses, light-blue shirt | warm, slightly amused man
+mendi | מנדי | Mendi | REF_bochurim_v1 | left | about 21, round cheerful face, short reddish beard, black hat, black suit, white shirt, tzitzit | lively, friendly young man
+yosef | יוסף | Yosef | REF_bochurim_v1 | left | about 23, slim, short dark beard, thin-framed glasses, black hat, black suit, white shirt | quiet, careful young man
+clerk | פקידת הקליטה | the clerk | - | left | about 60, short grey hair, reading glasses on a cord, modest beige blouse | dry, practical older woman
+headnurse | אחות ראשית | the head nurse | - | left | about 50, full figure, white nurse's uniform with long sleeves, hair under a white cap | brisk, warm woman
+medic | חובש | the medic | - | left | about 30, short dark beard, kippah, plain orange vest without any text | fast, focused man
+nurse | אחות | the nurse | - | right | about 35, blue long-sleeved hospital uniform, dark hair tied back under a cap | tense, polite woman
+zalman93 | זלמן הזקן | old Zalman | REF_zalman_old_v1 | left | 93, full white beard, kind deep-set eyes, black velvet kippah, dark dusty suit, frail but with quick exact goldsmith's hands | old, trembling, deep man
+freidi | פריידי | Freidi | REF_sarah_freidi_v1 | right | 14, two dark braids, light-blue modest dress, clean white bandage on her forearm, small oval gold pendant | clear teenage girl
+sarah63 | שרה | Sarah | REF_sarah_freidi_v1 | left | 63, dark-grey wig, dark-brown eyes, navy suit and cream blouse, bare neck without jewellery | breathless, warm older woman
