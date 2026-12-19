@@ -1,0 +1,24 @@
+STYLE (start every image prompt with this)
+3D animation movie still, rendered in authentic Disney Pixar style using Unreal Engine 5 / Octane Render with full ray tracing. Smooth stylized characters, soft clay materials, subsurface scattering (SSS) on skin, volumetric lighting, ray-traced soft shadows, cinematic color grade.
+
+RULES (apply to every image, always)
+- One consistent 3D Pixar render style. No painterly concept art, no 2D, no photo-realism.
+- No text, letters, numbers or writing anywhere: no Hebrew, no German, no Polish. Signs, papers, envelopes, labels and licence plates are blank. Hebrew names are added later in editing.
+- No crosses, churches, steeples, domes, minarets or foreign religious symbols, not even tiny or blurred in the background. Town and city skylines are rooftops, chimneys and trees only.
+- Modest, period-accurate clothing. Married Jewish women cover their hair (headscarf/tichel or wig). Jewish men always wear a head covering.
+- No physical contact between men and women (father and daughter included). Women may touch women, men may touch men.
+- Violence is never shown in close-up: no blood, no wounds, no bodies on screen.
+- Visible diversity in crowds: skin tones, hair colors, ages, men with and without beards (incl. grey/white), women in scarves or wigs.
+- Default aspect ratio 16:9.
+
+KEY PROPS (identical in every shot)
+- THE NECKLACES: two identical small gold pendants on thin gold chains. Oval, about 2 cm, slightly domed, softly polished yellow gold. Front: a hand-engraved single five-petal flower with one curved leaf beside it, fine goldsmith line work. Back: an engraved name - ALWAYS keep the back turned away, cropped or blurred; never render letters.
+- THE COAT: Frida's women's winter coat. Large, roomy, heavy grey wool (warm mid-grey with a faint herringbone), knee-length, double-breasted with six large dark horn buttons, wide lapels, two big patch pockets bulging with things. Inside: a dark-brown satin lining with a HIDDEN deep pocket sewn over the left chest (over the heart), big enough for a tiny baby.
+- ZALMAN'S WEDDING RING: plain wide gold band (only in the flashback before it is melted).
+
+CORE CHARACTERS (shared by both projects - attach the approved sheets in both)
+1) CHAYA / ANIA - the baby who becomes the doctor. Same face at every age: warm dark-brown almond eyes exactly like her mother Frida's, dark-brown wavy hair, a small beauty mark under the LEFT eye, slightly olive skin, a gentle straight nose.
+2) FRIDA - her mother, about 30. Same dark-brown almond eyes and the same small beauty mark under the left eye. Oval face, slender, tired but luminous. Married: dark-blue headscarf tied at the nape, plain dark-green wool dress with a white collar, under THE COAT.
+3) ZALMAN - the goldsmith, her father. Young (35): short dark-brown beard, kind deep-set eyes, strong careful goldsmith's hands, black kippah under a black cloth cap. Old (93): same eyes, full white beard, black velvet kippah, frail, dark suit; hands still quick and exact.
+4) WANDA - the Polish adoptive mother. 35: broad soft face, light-blue eyes, straw-blond hair in a low bun under a faded brown kerchief, rough peasant hands, patched brown wool skirt and grey cardigan. Ages over the years into a small white-haired woman (80) with the same kerchief habit.
+5) ZOFIA - Wanda's neighbor. 40: thin, sharp-featured, narrow grey eyes, dark hair under a black kerchief, dark brown peasant clothes, hard mouth. Old (85): bent, deeply lined, same eyes.
