@@ -4,7 +4,7 @@
   = שם הסצנה | דף לוקיישן | תאורה באנגלית | תאורה בעברית
   - מה קורה | דמויות ואביזרים | הפריים הפותח | התנועה | שורות (o לפני מספר = קול מחוץ לפריים, a/b = חצי שורה) | סוגר
 השדה האחרון הוא רשות: new = פריים סוגר חדש, או מספר שוט בפרק שהפריים הפותח שלו סוגר את השוט הזה.
-בלעדיו הסוגר נבחר לבד: השוט הבא שבו אותה דמות מדברת באותה סצנה, ואם אין, פריים סוגר חדש.
+בלעדיו הסוגר נבחר לבד: השוט הבא שבו אותה דמות מדברת באותה סצנה (אם אין ביניהם שוט שקט), ואם אין, פריים סוגר חדש.
 
 תמונות: frames/05-03_first.png ו־frames/05-03_last.png. כשהן קיימות הן נכנסות לטופס.
 הרצה:  python -X utf8 hasharsheret/grok/build.py [מספרי מנות]
@@ -92,7 +92,13 @@ def load():
                 continue
             nxt = None
             if not s["end"] and s["talks"]:
-                nxt = next((x for x in shots[s["i"] + 1:s["i"] + 5] if x["scene"] == s["scene"] and x["talks"] and set(x["who"]) == set(s["who"])), None)
+                for x in shots[s["i"] + 1:s["i"] + 5]:
+                    # a silent shot is an action beat: after it the light, place or hands have changed
+                    if x["scene"] != s["scene"] or not x["lines"]:
+                        break
+                    if x["talks"] and set(x["who"]) == set(s["who"]):
+                        nxt = x
+                        break
             s["last"] = f"{nxt['id']}_first" if nxt else f"{s['id']}_last"
         chapters.append(dict(num=num, title=title, scenes=scenes, shots=shots))
     used = sorted((p["n"], p["half"]) for c in chapters for s in c["shots"] for p in s["lines"])
@@ -170,15 +176,16 @@ def refs(shot, scene):
 
 
 def frame_prompts(s, scene):
+    light = scene["light"] + (" (use only the part of this light that fits this exact moment)" if "then" in scene["light"] or "gradually" in scene["light"] else "")
     looks = [f"{CAST[w]['en']} ({CAST[w]['look']})" for w in s["who"] if w in CAST] + [PROPS[w][1] for w in s["who"] if w in PROPS and PROPS[w][1]]
     people = [w for w in s["who"] if w in CAST]
     side = " ".join(f"{CAST[w]['en']} is on the {CAST[w]['side']} side of the frame." for w in people if len(people) > 1 and CAST[w]["side"] != "center")
     talk = " Faces of speaking characters are within 30 degrees of the camera, mouth fully visible and unobstructed, lips closed." if s["talks"] else ""
     match = ("Match the attached reference sheets exactly (faces, clothing, location). " if refs(s, scene) else "")
     first = (f"{STYLE}\nFIRST FRAME of shot {s['id']}: {s['frame']}.{(' ' + side) if side else ''}{talk}\n"
-             + (f"Characters and props: {'; '.join(looks)}.\n" if looks else "") + f"Lighting: {scene['light']}.\n{match}{RULES}")
+             + (f"Characters and props: {'; '.join(looks)}.\n" if looks else "") + f"Lighting: {light}.\n{match}{RULES}")
     last = (f"Now create the LAST FRAME of the same shot {s['id']}, {s['sec']} seconds later. Same 3D Pixar render, same faces, clothing, location, lens and light as the first frame you just made. "
-            f"Show only the final moment, after this movement has finished: {s['motion']}.{' Lips closed.' if s['talks'] else ''}\nLighting: {scene['light']}.\n{RULES}")
+            f"Show only the final moment, after this movement has finished: {s['motion']}.{' Lips closed.' if s['talks'] else ''}\nLighting: {light}.\n{RULES}")
     return first, last
 
 

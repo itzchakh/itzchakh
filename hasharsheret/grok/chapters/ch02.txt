@@ -1,5 +1,5 @@
 02 | המאבק
-= ליד הפסים | LOC_siding_v1 | pale hard daylight, dust and mud, shallow depth of field, desaturated | אור חיוור וקשה, אבק ובוץ, עומק שדה רדוד
+= ליד הפסים | LOC_siding_v2 | pale hard daylight, dust and mud, shallow depth of field, desaturated | אור חיוור וקשה, אבק ובוץ, עומק שדה רדוד
 - שתי הנשים מתקרבות אל פרידה מאחור. | frida,coat,wanda,zofia | over the shoulders of two village women walking on the embankment toward Frida, who bends with her back to us over a tin bucket at a water pump, wearing the grey coat | Handheld following shot moving forward behind the women. Water splashes into the bucket. Frida stiffens and begins to turn | 
 - ידיים ובד. פרידה נאבקת לשמור על המעיל. | frida,coat,zofia | tight face-height frame: Frida on the left gripping the grey coat with both hands, one sleeve already pulled off her shoulder, women's hands pulling the cloth from the right | Urgent handheld close camera. The cloth stretches and jerks right, then left. Frida grabs it with both hands and shouts, for one moment she wins it back | 12
 - זופיה מושכת וצועקת. | zofia,coat | tight close-up of Zofia pulling the grey cloth with both hands, jaw clenched | Handheld, small shakes. She pulls in three hard tugs to the right while shouting, breath visible | 13

@@ -13,13 +13,13 @@ carwoman | אישה בקרון | the older woman in the car | REF_extras_az_v1 |
 prisoner | אסיר | the prisoner | REF_extras_az_v1 | right | gaunt man in a striped uniform and striped cap | urgent whisper, man
 sarah6 | שרה הקטנה | little Sarah | REF_sarah_child_v1 | left | 6 years old, dark braids, dark-brown eyes, blue dress, small oval gold pendant | small clear girl's voice
 aunt | - | Frida's sister | REF_sarah_child_v1 | left | about 35, resembles Frida, grey headscarf covering all her hair, worn coat | 
-ania6 | אניה הקטנה | little Ania | REF_chaya_ages_v2 | right | 6 years old, dark braids, dark-brown almond eyes, beauty mark under her left eye, flowered dress and beige cardigan | curious small girl
-ania19 | אניה | Ania at 19 | REF_chaya_ages_v2 | right | 19, wavy dark-brown hair to the shoulders, dark-brown almond eyes, beauty mark under her left eye, modest long-sleeved blue dress | bright, breathless young woman
-ania35 | אניה | Ania at 35 | REF_chaya_ages_v2 | right | 35, dark hair pinned in a low bun, dark-brown almond eyes, beauty mark under her left eye, white doctor's coat over a blue dress, stethoscope | calm warm woman
-ania45 | אניה | Ania at 45 | REF_chaya_ages_v2 | right | 45, dark hair greying at the temples pinned up, dark-brown almond eyes with fine lines, beauty mark under her left eye, modest dark clothes | calm, intelligent, moved woman
-chaya45 | חיה | Chaya at 45 | REF_chaya_ages_v2 | right | 45, dark hair greying at the temples pinned up, dark-brown almond eyes with fine lines, beauty mark under her left eye, modest dark clothes | calm, intelligent, moved woman
-chaya47 | חיה | Chaya at 47 | REF_chaya_ages_v2 | right | 47, olive-green headscarf covering all her hair, dark-brown almond eyes with fine lines, beauty mark under her left eye, modest long-sleeved dark dress | calm, intelligent, warm woman
-chaya57 | חיה | Chaya at 57 | REF_chaya_ages_v2 | right | 57, olive-green headscarf covering all her hair, dark-brown almond eyes, beauty mark under her left eye, modest long-sleeved olive dress | calm, warm, steady woman
+ania6 | אניה הקטנה | little Ania | REF_chaya_ages_v3 | right | 6 years old, dark braids, dark-brown almond eyes, beauty mark under her left eye, flowered dress and beige cardigan | curious small girl
+ania19 | אניה | Ania at 19 | REF_chaya_ages_v3 | right | 19, wavy dark-brown hair to the shoulders, dark-brown almond eyes, beauty mark under her left eye, modest long-sleeved blue dress | bright, breathless young woman
+ania35 | אניה | Ania at 35 | REF_chaya_ages_v3 | right | 35, dark hair pinned in a low bun, dark-brown almond eyes, beauty mark under her left eye, white doctor's coat over a blue dress, stethoscope | calm warm woman
+ania45 | אניה | Ania at 45 | REF_chaya_ages_v3 | right | 45, dark hair greying at the temples pinned up, dark-brown almond eyes with fine lines, beauty mark under her left eye, modest dark clothes | calm, intelligent, moved woman
+chaya45 | חיה | Chaya at 45 | REF_chaya_ages_v3 | right | 45, dark hair greying at the temples pinned up, dark-brown almond eyes with fine lines, beauty mark under her left eye, modest dark clothes | calm, intelligent, moved woman
+chaya47 | חיה | Chaya at 47 | REF_chaya_ages_v3 | right | 47, olive-green headscarf covering all her hair, dark-brown almond eyes with fine lines, beauty mark under her left eye, modest long-sleeved dark dress | calm, intelligent, warm woman
+chaya57 | חיה | Chaya at 57 | REF_chaya_ages_v3 | right | 57, olive-green headscarf covering all her hair, dark-brown almond eyes, beauty mark under her left eye, modest long-sleeved olive dress | calm, warm, steady woman
 david | דוד | David | REF_david_v1 | left | about 60, trimmed grey beard, black kippah, glasses, light-blue shirt | warm, slightly amused man
 mendi | מנדי | Mendi | REF_bochurim_v1 | left | about 21, round cheerful face, short reddish beard, black hat, black suit, white shirt, tzitzit | lively, friendly young man
 yosef | יוסף | Yosef | REF_bochurim_v1 | left | about 23, slim, short dark beard, thin-framed glasses, black hat, black suit, white shirt | quiet, careful young man

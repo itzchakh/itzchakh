@@ -1,7 +1,7 @@
 04 | הכיס והשרשרת
 = המעיל נפתח | LOC_kitchen_v1 | warm morning window light, slightly softer and lower | אור בוקר חם מהחלון, מעט רך יותר
 - פרידה עוטפת את התינוקת בתוך המעיל וחושבת על כיס. | frida,baby,coat | medium shot of Frida standing in the open grey coat, the baby wrapped inside against her heart on the satin lining | Slow push-in. She closes the coat side over the baby, opens it again, touches the lining over her heart, and speaks as she understands | 29
-- רוזי: אף אחד לא יידע. | rozi | close-up of Rozi, whispering | Static camera. She looks at the closed coat, then up, and whispers | 30
+- רוזי: אף אחד לא יידע. | rozi | close-up of Rozi, whispering | Static camera. She looks at the closed coat, then up, and whispers | 30 | new
 - פרידה מתגעגעת לשרה. | frida,baby,coat | medium close-up of Frida looking toward the window, the baby asleep inside the coat | Static camera. She looks out of the window, speaks, lays her cheek on the baby's bonnet | 31
 - רוזי מרגיעה אותה. | rozi | medium close-up of Rozi threading a needle | Static camera. She threads the needle, speaks without fully believing it, looks up | 32
 - פרידה: אין רכבת בלי אישור. | frida,coat | medium close-up of Frida sitting down with the coat on her knees, lining open | Slow push-in. She smooths the lining with her palm while speaking, stops at the last word | 33
