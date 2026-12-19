@@ -6,3 +6,6 @@ production/downloads_v2/
 production/rough/*.mp4
 production/rough/media/
 production/rough/subs.srt
+
+# over GitHub 100MB limit; the .flac next to it is identical
+hasharsheret/timeline/narration_master.wav

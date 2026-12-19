@@ -19,3 +19,11 @@
    ואז `skills/narration-to-timeline/scripts/make_timeline.py --script hasharsheret/script.txt --clips hasharsheret/audio_lines --out hasharsheret/timeline --lead 1 --gap 0.4 --act-gap 6`
 2. **ChatGPT:** לפתוח שני פרויקטים: "השרשרת · אז" עם `chatgpt/project1_az_instructions.txt`, ו"השרשרת · היום" עם `chatgpt/project2_hayom_instructions.txt`. בשניהם להעלות את `_common_bible.txt`, ולהתחיל את דפי הרפרנס לפי `reference_requests.txt`, החל מפרידה.
 3. בסוף: commit ו־push לענף.
+
+## מצב אחרי הסשן במחשב (19.12.2026)
+- **הקלטות:** 37 הסשנים הוקלטו ב־AI Studio (Gemini 3.8 Flash TTS, ההנחיה באנגלית בשדה Style) ושמורים ב־`downloads/`. ב־`audio_lines/` יש 218 שורות (זה כל `script.txt`; המספר 220 למעלה לא מדויק).
+- **חיתוך:** `split_sessions.py` חותך לפי אורך בלבד, והחליף שורות ב־13 סשנים אף שהדפיס ALL GOOD. הם נחתכו מחדש עם `production/recut_by_words.py` (תמלול מקומי). מי שמריץ שוב את `split_sessions.py` צריך להריץ אחריו: `python production/recut_by_words.py --in hasharsheret/downloads --out hasharsheret/audio_lines --sessions hasharsheret/tts_sessions/sessions.json --script hasharsheret/script.txt 3 6 7 9 20 23 24 25 26 27 31 35 36`
+- **ציר זמן:** `timeline/`, 19:13 דקות דיבור רצוף (64% דיאלוג), לפני שוטים שקטים. הקובץ `narration_master.wav` גדול מדי ל־GitHub, ולכן בריפו יש `narration_master.flac` זהה.
+- **ChatGPT:** שני הפרויקטים פתוחים עם ההנחיות ו־`_common_bible.txt`.
+- **רפרנסים:** חמשת דפי הליבה (★) ב־`refs/`, **ממתינים לאישור של יצחק**. אחרי האישור: להעלות אותם לשני הפרויקטים ולהמשיך מדף 6 ב־`reference_requests.txt`.
+- **תיקון ידני אחד:** ב־`downloads/35.wav`, שורה 196 היא 29.06–32.44 ושורה 197 היא 33.10–33.81 (הסקריפט מצרף את ה"הא" לשורה 197).
