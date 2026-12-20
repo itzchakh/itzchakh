@@ -1,6 +1,6 @@
 """מחבר גרסה גסה מן הסרטונים שכבר מוכנים, לפי cut.txt.
 
-הרצה:  python -X utf8 repo/hasharsheret/studio/cut.py שם_קובץ_פלט.mp4 תיקייה_זמנית
+הרצה:  python -X utf8 repo/hasharsheret/studio/cut.py שם_קובץ_פלט.mp4 תיקייה_זמנית [cut2.txt]
 קורא את videos.json כדי לדעת איזה סרטון שייך לאיזה שוט; טייק מאוחר גובר על מוקדם.
 """
 import csv
@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-GRADE = {"-": "", "cool": ",colorbalance=rm=-0.035:bm=0.02:rh=-0.04:bh=0.03,eq=saturation=0.72", "warm": ",colorbalance=rm=.03:bm=-0.03:rh=.03:bh=-0.04"}
+GRADE = {"-": "", "cool": ",colorbalance=rm=-0.02:gm=-0.02:bm=0.02:rh=-0.03:gh=-0.02:bh=0.02,eq=saturation=0.78", "warm": ",colorbalance=rm=.03:bm=-0.03:rh=.03:bh=-0.04"}
 BED = {"out": "anoisesrc=color=brown:r=48000:a=0.5,highpass=f=120,lowpass=f=700,tremolo=f=0.15:d=0.5,volume=-29dB",
        "car": "anoisesrc=color=brown:r=48000:a=0.5,lowpass=f=220,volume=-31dB", "-": "anullsrc=r=48000:cl=mono"}
 
@@ -28,14 +28,14 @@ def gain(path):
     return min(-17 - i, 8)
 
 
-def main(out, tmp):
+def main(out, tmp, plan="cut.txt"):
     tmp = Path(tmp)
     tmp.mkdir(parents=True, exist_ok=True)
     src = {}
     for k, v in json.loads((HERE.parent / "grok/videos.json").read_text(encoding="utf-8")).items():
         src[v["shot"]] = ROOT / "סרטונים_גרוק" / f"מנה_{k}"
     cuts, voices = [], []
-    for l in (HERE / "cut.txt").read_text(encoding="utf-8").splitlines():
+    for l in (HERE / plan).read_text(encoding="utf-8").splitlines():
         if l.strip() and l[0] != "#":
             (voices if l[0] == "+" else cuts).append([x.strip() for x in l.lstrip("+").split("|")])
     level, start, parts = {}, [], []
@@ -44,8 +44,15 @@ def main(out, tmp):
         a, b = float(a), float(b)
         d = round((b - a if dur == "-" else float(dur)) * 24) / 24
         s_shot, s_at = (shot, a) if sound == "-" else (sound.split(":")[0], float(sound.split(":")[1]))
-        level.setdefault(s_shot, gain(src[s_shot]))
-        v = f"[0:v]setpts=(PTS-STARTPTS)*{d / (b - a):.5f}"
+        still = shot.endswith(("_first", "_last"))  # a frame that waits for animation: slow push-in, no sound of its own
+        if not still:
+            level.setdefault(s_shot, gain(src[s_shot]))
+        if still:
+            pic = ["-i", HERE.parent / "grok/frames" / f"{shot}.png"]
+            snd = ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono"]
+        else:
+            pic, snd = ["-ss", a, "-t", b - a, "-i", src[shot]], ["-ss", s_at, "-t", d, "-i", src[s_shot]]
+        v = f"[0:v]scale=3840:-2,zoompan=z='1+0.0007*on':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={int(d * 24) + 2}:s=1920x1080:fps=24" if still else f"[0:v]setpts=(PTS-STARTPTS)*{d / (b - a):.5f}"
         if crop != "-":
             x, y, w = map(float, crop.split(","))
             v += f",crop=iw*{w}:ih*{w}:iw*{x}:ih*{y}"
@@ -58,9 +65,9 @@ def main(out, tmp):
             v += f",fade=t=out:st={d - .7:.3f}:d=0.7"
             af = f"afade=t=in:d=0.04,afade=t=out:st={d - .7:.3f}:d=0.7"
         v += f",drawtext=fontfile='C\\:/Windows/Fonts/arial.ttf':text='{shot}':x=36:y=h-58:fontsize=30:fontcolor=white@.75:borderw=2:bordercolor=black@.6[v]"
-        g = f"{v};[1:a]aresample=48000,aformat=channel_layouts=mono,volume={level[s_shot]:.1f}dB,apad,atrim=0:{d:.4f},{af}[s];{BED[bed]},aformat=channel_layouts=mono,atrim=0:{d:.4f}[w];[s][w]amix=inputs=2:normalize=0:duration=first[a]"
+        g = f"{v};[1:a]aresample=48000,aformat=channel_layouts=mono,volume={level.get(s_shot, 0):.1f}dB,apad,atrim=0:{d:.4f},{af}[s];{BED[bed]},aformat=channel_layouts=mono,atrim=0:{d:.4f}[w];[s][w]amix=inputs=2:normalize=0:duration=first[a]"
         p = tmp / f"p{n:02d}.mov"
-        run("-ss", a, "-t", b - a, "-i", src[shot], "-ss", s_at, "-t", d, "-i", src[s_shot], "-filter_complex", g, "-map", "[v]", "-map", "[a]", "-t", f"{d:.4f}",
+        run(*pic, *snd, "-filter_complex", g, "-map", "[v]", "-map", "[a]", "-t", f"{d:.4f}",
             "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", p)
         parts.append(p)
         start.append(t)
@@ -82,4 +89,4 @@ def main(out, tmp):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

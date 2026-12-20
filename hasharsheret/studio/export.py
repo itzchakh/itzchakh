@@ -28,7 +28,8 @@ def main():
         (OUT / d).mkdir(parents=True, exist_ok=True)
     voices = {}
     chapters, scenes, batches, shots, frames, gray, seeds = {}, {}, [], [], [], {}, {}
-    for b in g.batches(g.load()):
+    chs, pos = g.load(), {}
+    for b in g.batches(chs) + g.extras(chs):
         title = b["title"] + (f", חלק {'אבגד'[b['part'] - 1]}" if b["parts"] > 1 else "")
         nn = f"{b['n']:02d}"
         chapters.setdefault(b["chapter"], dict(n=b["chapter"], title=b["title"]))
@@ -37,6 +38,10 @@ def main():
             scenes.setdefault(sid, dict(id=sid, chapter=b["chapter"], title=c["title"]))
         batches.append(dict(n=nn, title=title, shots=[s["id"] for s in b["shots"]]))
         for s in b["shots"]:
+            if s["id"] in pos:  # a new take of a shot that is already on the line
+                continue
+            # a later shot sits right after its neighbour; batch numbers never decide the order
+            pos[s["id"]] = pos[s["after"]] + 500 if "after" in s else (len(shots) + 1) * 1000
             scene = b["scenes"][s["scene"]]
             first, last = g.frame_prompts(s, scene)
             if s["lines"]:
@@ -46,7 +51,7 @@ def main():
             else:
                 voice = None
             shots.append(dict(
-                id=s["id"], scene=f"{b['chapter']}.{s['scene'] + 1}", pos=(len(shots) + 1) * 1000, he=s["he"], sec=s["sec"], film=s["film"], talks=s["talks"],
+                id=s["id"], scene=f"{b['chapter']}.{s['scene'] + 1}", pos=pos[s["id"]], he=s["he"], sec=s["sec"], film=s["film"], talks=s["talks"],
                 voice=voice, last=s["last"], prompt=g.shot_prompt(s, scene), firstPrompt=first, lastPrompt=last,
                 lines=[dict(who="קריין" if p["narrator"] else p["speaker"], text=p["text"], at=p["at"], end=round(p["at"] + p["dur"], 2),
                             kind="קריינות" if p["narrator"] else "מחוץ לפריים" if p["off"] else "ליפסינק") for p in s["lines"]]))

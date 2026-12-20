@@ -149,6 +149,34 @@ def batches(chapters):
     return out
 
 
+def extras(chapters):
+    """Later batches in running order, from extra/NN.txt. Their number says nothing about the place in the film.
+      NN | title
+      + id > the shot it comes after | the same fields as a chapter line (closing: new, or the name of a frame)
+      * id of an existing shot that needs a new take
+    """
+    known, out = {s["id"]: (c, s) for c in chapters for s in c["shots"]}, []
+    for path in sorted((HERE / "extra").glob("*.txt")):
+        raw = [l for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        n, title = [x.strip() for x in raw[0].split("|")]
+        shots, c = [], None
+        for l in raw[1:]:
+            f = [x.strip() for x in l[1:].split("|")]
+            if l[0] == "*":
+                c, s = known[f[0]]
+                shots.append(s)
+                continue
+            sid, after = [x.strip() for x in f[0].split(">")]
+            c, a = known[after]
+            assert not f[5], "dialogue in a new shot is not supported yet"
+            shots.append(dict(id=sid, after=after, chapter=c["num"], scene=a["scene"], he=f[1], who=[w for w in f[2].split(",") if w and w != "-"], frame=f[3], motion=f[4],
+                              lines=[], film=5.0, sec=6, talks=False, last=f"{sid}_last" if f[6] == "new" else f[6]))
+        assert len({s["chapter"] for s in shots}) == 1, "one chapter per batch"
+        assert len(images(shots)) <= MAX_IMAGES, path.name
+        out.append(dict(n=int(n), chapter=c["num"], title=title, part=1, parts=1, extra=True, scenes=c["scenes"], shots=shots, all={s["id"]: s for s in shots}))
+    return out
+
+
 def ff(args):
     return subprocess.run(["ffmpeg", "-v", "error", *args, "-"], check=True, capture_output=True).stdout
 
@@ -275,7 +303,7 @@ def build(b, total):
     used = {s["scene"] for s in b["shots"]}
     title = b["title"] + (f", חלק {'אבגד'[b['part'] - 1]}" if b["parts"] > 1 else "")
     # closing frames that live in the next batch still need to be attached here
-    data = dict(n=b["n"], total=total, chapter=b["chapter"], title=title, key=f"hasharsheret_grok_{b['chapter']}_{b['part']}", max=MAX_IMAGES, included=TAKES,
+    data = dict(n=b["n"], total=total, chapter=b["chapter"], title=title, key=f"hasharsheret_grok_extra_{b['n']}" if b.get("extra") else f"hasharsheret_grok_{b['chapter']}_{b['part']}", max=MAX_IMAGES, included=TAKES,
                 scenes=[dict(i=i, title=x["title"], light=x["light_he"]) for i, x in enumerate(b["scenes"]) if i in used],
                 shots=shots, refs=shared, frames=frames)
     html = (HERE / "form_template.html").read_text(encoding="utf-8")
@@ -295,7 +323,8 @@ def build(b, total):
 
 
 def main():
-    bs = batches(load())
+    chapters = load()
+    bs = batches(chapters) + extras(chapters)
     only = {int(a) for a in sys.argv[1:]}
     for b in bs:
         k = images(b["shots"])
