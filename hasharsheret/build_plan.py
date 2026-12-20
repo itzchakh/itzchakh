@@ -8,13 +8,13 @@ from lib_docx import doc, para, h1, h2, bullet, table, page_break, NAVY, GOLD
 WPM = 80  # measured on the previous film: 394 words -> ~298 s with Charon incl. gaps
 # seconds of non-verbal screen time per scene (music, action, silence), estimated
 NONVERBAL = {"א1": 40, "א2": 35, "א3": 30, "א4": 50, "א5": 50, "א6": 25, "א7": 90, "א8": 30,
-             "א9": 45, "א10": 20, "ב1": 15, "ב2": 15, "ב3": 40, "ב4": 15, "ב5": 40, "ב6": 35,
+             "א9": 45, "א10": 20, "ב1": 15, "ב2": 40, "ב3": 15, "ב4": 40, "ב5": 35, "ב6": 15,
              "ב7": 35, "ב8": 30, "ב9": 20, "ב10": 60, "ב11": 35, "אפילוג": 45}
 PART_GAP = 20  # title card + music between parts
 CREDITS = 60
 
 voices = json.load(open(os.path.join(HERE, "voices.json"), encoding="utf-8"))["voices"]
-src = open(os.path.join(HERE, "script_annotated_v3.txt"), encoding="utf-8").read().splitlines()
+src = open(os.path.join(HERE, "script_annotated_v4.txt"), encoding="utf-8").read().splitlines()
 
 scenes, part = [], None
 for l in src:
@@ -56,8 +56,8 @@ for s in scenes:
 # ---------------------------------------------------------------- title
 para("בס\"ד", size=9)
 para("השרשרת", bold=True, size=28, color=NAVY, center=True, space_after=2)
-para("סרט אנימציה בסגנון פיקסאר · תוכנית הפקה ותסריט מלא · טיוטה 3", size=12, color=GOLD, center=True, space_after=6)
-para("**מה חדש בטיוטה 3:** הצופה מגלה את התינוקת יחד עם ונדה וזופיה, כשהן פותחות את המעיל. עד אז אף אחד לא מזכיר כיס, וממפעל הלבנים והלאה לא רואים ולא שומעים תינוקת. הכנת הכיס והתינוקת בקרון עברו לפלאשבק של כחצי דקה מיד אחרי הגילוי. השורה \"גם לי היה פעם תינוק\" עברה לבקתה. הפתיחה היא הרכבת מבחוץ. אין הקלטות חדשות.", size=10, space_after=12)
+para("סרט אנימציה בסגנון פיקסאר · תוכנית הפקה ותסריט מלא · טיוטה 4", size=12, color=GOLD, center=True, space_after=6)
+para("**מה חדש בטיוטה 4:** הסיפור מתקדם לפי סדר הזמן. \"מחר לא הגיע\" נחתך ישר לטלפון של זופיה, והבוקר בירושלים (2001) בא רק אחרי העלייה, רגע לפני מרכז העיר. כך הצופה לא יודע מראש שאניה תהפוך לחיה. השורה \"שתים עשרה שנה קודם לכן\" יצאה, כי אין יותר קפיצה אחורה. **מטיוטה 3:** התינוקת מתגלה לצופה יחד עם ונדה וזופיה, כשהן פותחות את המעיל. אין הקלטות חדשות.", size=10, space_after=12)
 
 h1("1. בקצרה")
 table(["נושא", "פירוט"], [
@@ -170,6 +170,6 @@ for b in ["להעיר על התסריט: שמות, מה להוריד ומה לה
           "אחרי האישור: תנ\"ך דמויות v1 עם פרומפטים לדפי הרפרנס, והקלטת שורות לדוגמה כדי לבדוק את הקולות."]:
     bullet(b)
 
-out = os.path.join(HERE, "השרשרת_תוכנית_ותסריט_v3.docx")
+out = os.path.join(HERE, "השרשרת_תוכנית_ותסריט_v4.docx")
 doc.save(out)
 print(out, mmss(total_sec), tot_n, tot_d)

@@ -1,13 +1,13 @@
-13 | שיחת הטלפון
-= הדירה של ונדה, 1989 | LOC_krakow_v1 | muted grey-gold afternoon light, long shadows, covered mirror | אור אחר צהריים אפור־זהוב, צללים ארוכים
-- ימים אחרי ההלוויה. הטלפון מצלצל. | ania45 | wide shot of the apartment with cardboard boxes and a mirror covered with a cloth, a black rotary telephone in the foreground, Ania packing in the background | Slow push-in to the telephone. It vibrates with each ring, Ania turns her head, puts down a folded cardigan and comes toward it | 110
-- זופיה בקו. | zofia85 | medium close-up of old Zofia in a dim village room holding an old telephone receiver away from her mouth | Static camera. She grips the receiver with both hands, speaks slowly, listens | 111
-- אניה נזכרת בה. | ania45 | medium close-up of Ania holding the receiver at her ear, mouth fully visible | Static camera. She hesitates, remembers, and answers politely | 112
-- אני חייבת לגלות לך סוד. | zofia85 | close-up of old Zofia, window light on deep wrinkles | Very slow push-in. She speaks, stops to breathe, looks at the empty chair beside her | 113
-- אניה שומעת: את לא הבת שלה. | ania45 | close-up of Ania with the receiver, mouth fully visible | Very slow push-in. She asks, listens with a closed mouth while the voice on the line speaks, her face empties, then she answers in a whisper | 114 o115 116
-- את תינוקת יהודייה. | zofia85 | extreme close-up of old Zofia, tears in the narrow grey eyes | Static camera. She says it in short plain sentences, each one harder | 117
-- פלאשבק כמעט חד־גוני: המעיל והיד. | coat,frida | nearly monochrome memory image: the grey coat pulled between hands beside a freight train, Frida's hand reaching out | Slow motion, soft vignette. The cloth glides away from the reaching hand from left to right | 118a
-- פלאשבק: המנורה והכיס. | coat,wanda,baby | nearly monochrome memory image: an oil lamp moves over the open lining of the grey coat and a baby's tiny hand appears from the hidden pocket | Slow motion push-in. The lamp light slides over the lining, the tiny hand opens | 118b
-- יש לך הוכחה? | ania45 | close-up of Ania, jaw tight, one hand on the table | Static camera. She gathers herself, speaks firmly, the last words shake | 119
-- הייתה עלייך שרשרת זהב. | zofia85 | medium close-up of old Zofia, drawing a small oval in the air with one finger | Static camera. She speaks, draws the shape of the pendant in the air | 120a
-- אניה מקשיבה. אולי בעברית. | ania45 | close-up of Ania listening with the receiver, eyes moving over the room | Slow push-in. She listens with a closed mouth, turns her head slowly toward the window | o120b
+13 | הקופסה
+= לילה בדירה | LOC_krakow_v1 | one warm floor lamp, blue moonlight from the window, deep shadows | מנורה חמה אחת, אור ירח כחול מהחלון
+- אניה מחפשת בכל הבית. | ania45 | wide shot of the messy apartment at night, open drawers, letters on the floor, Ania searching a cupboard | Slow lateral dolly with two soft time jumps inside the movement. Drawers open, papers fall, she pushes her hair back | 121
+- היא נעצרת מול החלון. | ania45 | medium shot of Ania from behind, standing still in front of the moonlit window | Slow dolly in. She stands exhausted, lifts her head to the window, then slowly looks down to the floor | 122
+- מרימה את הקרש. | ania45 | close-up low on the floor under the window, Ania's fingers lifting a loose floorboard | Static low camera. The board gives way, dust rises in the moonlight, her hand goes into the dark gap | 
+- הקופסה נפתחת. | ania45,neck | macro of a rusty tin box opening on Ania's knees, yellowed cloth inside, a glint of gold | Slow macro push-in. The lid opens, fingers unfold the cloth, the gold flower catches the lamp light | 
+- זה מה שרצית להגיד לי. | ania45,neck | close-up of Ania on the floor holding the necklace in her palm at chest height | Very slow push-in. She looks at it, speaks in a whisper, closes her eyes | 123
+- אור חדש על כל חייה. | ania45,neck | medium close-up of Ania holding the pendant up to the lamp, golden reflection on her face | Slow arc from left to right around her. The reflection moves over her eyes, her mouth stays closed | 124a
+- היא מסתכלת במראה. | ania45,neck | Ania in front of the half-covered mirror, the cloth sliding off, her dark eyes meeting themselves | Static camera. The cloth slides down, she holds the pendant to her neck and studies her own eyes | 124b
+= לברר את האמת | - | cold blue dawn turning pale, empty streets | שחר כחול וקר, רחובות ריקים
+- עם שחר, החלטה. | ania45 | medium close-up of Ania at the window at dawn, city rooftops outside | Very slow push-in. First light reaches her face, she closes her hand around the necklace and straightens | 125
+- אין את מי לשאול. | ania45 | wide shot of an empty old Krakow street at dawn, Ania small in a dark coat walking along closed shutters | Slow crane down. She walks from right to left past closed doors, stops at each one, continues | 126a
+- הדלת הנעולה. | ania45 | medium shot of Ania from behind in front of a tall locked wooden gate in an old stone wall, dry leaves, no symbols | Slow dolly out. She lays her hand on the lock, waits, leaves blow across the stones | 126b

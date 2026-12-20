@@ -1,16 +1,14 @@
-15 | וינה
-= הכיכר | LOC_vienna_770_v1 | bright summer sun, warm stone, sparkling fountain | שמש קיץ בהירה, אבן חמה, מזרקה נוצצת
-- הכיכר בווינה. | ania45 | wide shot of the Vienna square with the fountain and cafe awnings, tourists, Ania small in the crowd | Slow crane down and forward. Water sparkles, pigeons rise, Ania walks slowly through the tourists | 127a
-- היא משוטטת. | ania45 | medium shot of Ania walking with her hand on the pendant at her neck, the square blurred behind her | Camera moves backward in front of her. She looks left, right, slows down, unsure | 127b
-- היא רואה אותם. | ania45,mendi,yosef | over Ania's shoulder: two young men in black hats and suits beside a small folding table with black tefillin and blank booklets | Rack focus from Ania's shoulder to the two young men. She stops walking | 128
-- אתם רבנים? יהודים? | ania45 | medium close-up of Ania, shy and determined | Static camera. She takes one step, speaks with pauses, holds her bag in both hands | 129
-- רבנים, עוד לא. | mendi | medium close-up of Mendi smiling | Static camera. He smiles broadly, answers with a small shrug | 130
-- יש לי שאלה מוזרה. | ania45 | medium close-up of Ania, looking down and up again | Static camera. She looks around, lowers her voice and speaks | 131
-- פה מותר לשאול הכול. | yosef | medium close-up of Yosef, attentive | Static camera. He closes a booklet, nods and answers calmly | 132
-- אניה מניחה את השרשרת על השולחן. | ania45,neck | medium shot of Ania laying the gold necklace on the small table, flower side up | Slow push-in. She lays it down, speaks, stops in the middle, finishes almost without voice | 133
-- מנדי ויוסף רוכנים וקוראים. | mendi,yosef,neck | two-shot of Mendi and Yosef leaning over the table with their hands behind their backs, the pendant out of focus in the foreground | Static camera. Mendi calls Yosef with a nod and speaks; Yosef bends closer, adjusts his glasses and reads slowly. They do not touch the necklace | 134 135
-- אניה אומרת את השם. | ania45 | close-up of Ania, the fountain blurred behind her | Very slow push-in. She tries the word on her tongue, then asks | 136
-- מי שנשארה בחיים. | mendi | close-up of Mendi, now serious | Static camera. He explains with a small hand movement, becomes quiet before the last words | 137 | new
-- ואני? יהודייה? | ania45 | extreme close-up of Ania, eyes wet | Static camera. She points to herself, tries twice to say the word, and waits | 138
-- תכתבי לרבי. | yosef | medium close-up of Yosef, gentle | Very slow push-in. He weighs his words, speaks, then listens to her with a closed mouth | 139 o140
-- הוא עונה לכל מי שכותב לו. | mendi | medium shot of Mendi writing on a blank note at the small table, looking up as he talks | Static camera. He speaks while looking up at her, then bends and writes on the note. The note stays blank to us | 141
+15 | המכתב
+= שולחן הכתיבה | LOC_krakow_v1 | green desk lamp with a warm pool of light, dark blue room | מנורת שולחן ירוקה, עיגול אור חם, חדר כחול
+- אניה מתיישבת לכתוב. | ania45,neck | wide shot of Ania at a desk at night, green lamp, blank paper, the gold necklace beside it | Slow dolly in. She uncaps a pen, looks at the necklace, begins to write | 
+- לכבוד הרבי. | ania45 | medium close-up of Ania at the desk, pen in hand, looking up from the paper | Very slow push-in. She says the words as she writes them, stops, looks up for the last sentence | 142
+- מצאו אותי בתוך מעיל. | ania45 | close-up of Ania in the lamplight | Static camera. She speaks quietly toward the paper with a raised face, her hand goes to her neck | 143a
+- השרשרת ליד הנייר. | ania45,neck | close-up of the pen resting on a page with only soft blurred lines, the gold pendant beside it, flower side up | Slow macro slide from the pen to the pendant. Her hand lays the pen down | o143b
+= הדרך לברוקלין | LOC_vienna_770_v1 | deep blue night, one warm window | לילה כחול עמוק, חלון חם אחד
+- המכתב חוצה ים. | - | a blank white envelope among many on a moving sorting belt, mailbags, night airfield lights behind | Camera follows the envelope from left to right on the belt until it drops into a mailbag, lights pass | 144a
+- חלון אחד מואר. | - | the red-brick building with three gables in Brooklyn at night, one warm window lit on the upper floor, nobody visible | Very slow push-in and tilt up toward the lit window. Leaves move, the light stays on | 144b
+= התשובה | LOC_krakow_v1 | soft cloudy daylight in the stairwell, warm reflection from the paper | אור יום רך בחדר המדרגות
+- המעטפה מגיעה. | ania45 | medium shot of Ania in an old stairwell opening a metal mailbox, an envelope with plain colored stamps in her hand | Slow dolly in. She takes out the envelope, sees where it came from, sits down on the stairs at once | 145
+- את יהודייה. | ania45 | medium close-up of Ania sitting on the stairs, the letter low in her lap, mouth fully visible | Very slow push-in. She reads aloud, stops after the second sentence, reads it again with her eyes | 146a
+- שתעלי לארץ ישראל. | ania45 | close-up of Ania reading, light from the stairwell window | Static camera. She reads on, her voice grows stronger toward the end | 146b
+- מחייכת ובוכה. | ania45 | medium wide shot of Ania alone on the stairs, the letter on her knees | Slow dolly out. She laughs and cries at once, without words, and presses the letter to her heart |
