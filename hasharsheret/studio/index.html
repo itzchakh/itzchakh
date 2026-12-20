@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שולחן השרשרת</title>
+<meta name="claude:search" content="A Hebrew review desk for an animated film. It lists every batch and shot, plays each clip with the recorded voice, and lets the reviewer approve, ask for a fix, write timed notes, upload new takes and see how many takes the package includes. A wall of small colored cells shows the state of the whole film. Also known as a dailies review tool or shot tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8eae6,#141c21);--card:light-dark(#f8f9f6,#1e282e);--ink:light-dark(#1e2a30,#e7e9e4);--mut:light-dark(#55646a,#a3aeb2);--line:light-dark(#c7ccc6,#364249);
+--ok:light-dark(#56602f,#a9b76a);--wait:light-dark(#c98314,#e7ac4b);--fix:light-dark(#b23c26,#e8806a);--ready:light-dark(#8fa3ad,#5f7682);--on:light-dark(#fff,#141c21);--stage:#11181c;--stageink:#e7e9e4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Frank Ruhl Libre","David Libre",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,5vw,42px)}h2{font-size:23px}h3{font-size:16px;margin:0 0 6px}p{margin:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button,.btn{min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--wait);outline-offset:2px}
+.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,textarea{border:1.5px solid var(--line);border-radius:6px;background:var(--card);padding:9px 10px;min-height:44px;max-width:100%}
+textarea{width:100%;min-height:96px;resize:vertical}.en{direction:ltr;text-align:left;font:13.5px/1.5 Consolas,monospace;min-height:190px}
+header{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px max(16px,3vw);border-bottom:1px solid var(--line)}
+header b{font:700 21px "Frank Ruhl Libre",serif}nav{display:flex;gap:4px;margin-inline-start:auto}
+nav a{padding:10px 12px;text-decoration:none;color:var(--mut);font-weight:600;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+#msg{font-size:14.5px;color:var(--mut)}#msg.bad{color:var(--fix);font-weight:700}
+main{padding:22px max(16px,3vw) 60px;max-width:1500px;margin:auto}
+.mut{color:var(--mut)}.small{font-size:14.5px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ltr{direction:ltr;unicode-bidi:isolate}
+.top{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.tot{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:16px}.tot span{display:flex;gap:7px;align-items:baseline}.tot b{font-size:21px;font-variant-numeric:tabular-nums}
+i.s{display:inline-block;width:13px;height:13px;border-radius:3px;border:1.5px solid var(--line);flex:none}
+.s.ready,.cells .ready{background:var(--ready);border-color:var(--ready)}.s.wait,.cells .wait{background:var(--wait);border-color:var(--wait)}
+.s.fix,.cells .fix{background:var(--fix);border-color:var(--fix)}.s.ok,.cells .ok{background:var(--ok);border-color:var(--ok)}
+.cells{display:flex;flex-wrap:wrap;gap:4px}.cells a{width:28px;height:28px;border:1.5px solid var(--line);border-radius:4px}.cells a:hover{outline:2px solid var(--ink)}
+.tree,.tree ul{list-style:none;margin:0;padding:0}.tree ul{margin-inline-start:13px;border-inline-start:2px solid var(--line)}.tree ul>li{position:relative;padding-inline-start:18px}
+.tree ul>li::before{content:"";position:absolute;inset-inline-start:0;top:24px;width:13px;border-top:2px solid var(--line)}.tree ul>li:last-child::after{content:"";position:absolute;inset-inline-start:-2px;top:26px;bottom:0;width:2px;background:var(--bg)}
+.tree>li{border-top:1px solid var(--line);padding:6px 0}.node{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.tog{border:0;background:none;padding:6px 0;text-align:start;justify-content:start}.tog[aria-expanded]{background:none;color:inherit}.tog::before{content:"";width:9px;height:9px;border-inline-end:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg);margin:0 3px;flex:none}.tog[aria-expanded=true]::before{transform:rotate(-45deg)}
+.ch{font:700 20px "Frank Ruhl Libre",serif}.ch .ltr{font-variant-numeric:tabular-nums}
+.leaf{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:6px 0}.leaf>a img,.leaf>a u{display:block;width:96px;height:54px;object-fit:cover;border-radius:4px;background:var(--line)}
+.leaf a.t{color:inherit;text-decoration:none;font-weight:600}.leaf a.t:hover{text-decoration:underline}.meta{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;font-size:14.5px;color:var(--mut)}.meta span{display:flex;gap:6px;align-items:center}
+.meta a,.tag{color:inherit}.meta .tog{min-height:32px;padding:2px 0;font-weight:400;font-size:14.5px}.leaf.over{box-shadow:0 3px 0 var(--wait)}.leaf.moving{opacity:.5}li[draggable]{cursor:grab}
+.bar{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;margin-bottom:12px;justify-content:space-between}.bar button{color:var(--ink)}
+.stage{box-shadow:0 0 0 100vmax var(--stage);clip-path:inset(0 -100vmax);background:var(--stage);color:var(--stageink);margin:-22px calc(-1*max(16px,3vw)) 0;padding:10px max(16px,3vw) 16px}.in{max-width:1080px;margin:auto}
+.stage video,.no{width:100%;aspect-ratio:16/9;max-height:56vh;background:#000;display:block}.no{object-fit:contain}div.no{display:grid;place-items:center}
+.stage button{background:#1f2a30;border-color:#3a484f;color:var(--stageink)}.stage button[aria-pressed=true]{background:var(--stageink);color:var(--stage)}
+.film{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px}
+.film a{flex:none;width:104px;color:inherit;text-decoration:none;font-size:14px;border-bottom:5px solid #3a484f;background:#1f2a30;border-radius:4px 4px 0 0;overflow:hidden}
+.film img,.film u{display:block;width:104px;height:58px;object-fit:cover;background:#26333a}.film span{display:block;padding:1px 6px;direction:ltr;text-align:left}
+.film a.ok{border-color:#a9b76a}.film a.wait{border-color:#e7ac4b}.film a.fix{border-color:#e8806a}.film a.ready{border-color:#5f7682}.film a[aria-current]{outline:2px solid #fff;outline-offset:-2px}
+.say{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.say button{min-height:52px;font-size:17px}
+.say .ok[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--on)}.say .fix[aria-pressed=true],.say .replace[aria-pressed=true]{background:var(--fix);border-color:var(--fix);color:var(--on)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px 36px;margin-top:20px}.col{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-content:start}
+.flags{display:flex;flex-wrap:wrap;gap:6px}.flags button{min-height:40px;padding:4px 11px;font-weight:400}
+.line{padding:8px 0;border-top:1px solid var(--line)}
+.take{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.take select{grid-column:1/-1;justify-self:start}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.pair img,.pair u{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block;background:var(--line)}figure{margin:0}
+.marks button{font-weight:400;text-align:start;justify-content:start;width:100%;margin-top:6px}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700;min-height:44px;line-height:44px}
+.meter{height:16px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--ok)}.meter.over i{background:var(--fix)}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:9px 0 9px 8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.drop{border:2px dashed var(--line);border-radius:6px;padding:14px;position:relative}.drop.over{border-color:var(--wait)}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}input[type=file]:focus-visible+label{outline:3px solid var(--wait)}audio{width:100%;margin-top:8px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}nav{margin-inline-start:-8px}nav a{padding:9px 8px}#screen{margin:0 calc(-1*max(16px,3vw))}.leaf{grid-template-columns:72px minmax(0,1fr) auto;gap:4px 8px}.leaf>a img,.leaf>a u{width:72px;height:41px}.tree ul{margin-inline-start:6px}.tree ul>li{padding-inline-start:12px}.tree ul>li::before{width:8px}}
+</style></head><body>
+<header><b>שולחן השרשרת</b><nav aria-label="מסכים"><a href="#tree">הסרט</a><a href="#batches">מנות</a><a href="#fixes">לתיקון</a><a href="#takes">טייקים</a></nav><span id="msg" role="status">טוען</span></header>
+<main id="app"><p class="mut">טוען את הסרט</p></main>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],NL='\n';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const FLAGS=['פריים פותח','פריים סוגר','דמות לא עקבית','תנועה','מצלמה','תאורה','דיבור','ליפסינק','אורך'],SAY={ok:'מאושר',fix:'תיקון',replace:'להחליף'};
+const STATE={none:'חסרות תמונות',ready:'מוכן להנפשה',wait:'מחכה לבדיקה',fix:'לתיקון',ok:'מאושר'};
+const KIND={try:'ניסיון רגיל',client:'בקשת לקוח',fault:'תקלה, לא נספר',improve:'שיפור שלי, לא נספר'};
+// package limits per minute and per shot, and prices, as agreed in the price list of Nov 2026
+const PACK={basic:{he:'בסיס',takes:3,shots:0,images:10},standard:{he:'סטנדרט',takes:4,shots:10,images:14},premium:{he:'פרימיום',takes:6,shots:14,images:14}},PRICE={image:40,shot:90};
+const shots={},takes={},notes={},by={};
+let F,db=null,assets=null,live=false,frames,set={pack:'standard',count:'shots'},view='',playing=false,flush=()=>{};
+const app=$('#app'),say=(t,bad)=>{$('#msg').textContent=t;$('#msg').className=bad?'bad':''};
+const one=id=>shots[id]||{},has=k=>frames.has(k),img=k=>`f/${k}.jpg`,clock=t=>Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0');
+const tk=id=>Object.values(takes).filter(t=>t.shot===id).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));
+// a chosen take holds until a newer one arrives; so does a decision
+const pick=s=>{const l=tk(s.id),x=one(s.id),n=l.at(-1);return n&&x.seen===n.id&&l.find(t=>t.id===x.take)||n};
+const counted=id=>tk(id).filter(t=>t.kind==='try'||t.kind==='client').length;
+function state(s){const x=one(s.id),t=tk(s.id).at(-1);if(x.status&&(!t||t.id===x.on))return x.status==='ok'?'ok':'fix';return t?'wait':has(s.id+'_first')?'ready':'none'}
+/* The script line: chapter > scene > shot. A shot sits in a scene at a position; both can change.
+   Batches are only a running work number and never decide the order. */
+let LINE=[];
+function rebuild(){for(const k in by)delete by[k];const all=[...F.shots];for(const[id,x]of Object.entries(shots))if(x.fresh)all.push({id,fresh:true,he:x.fresh.he,sec:x.fresh.sec,film:x.fresh.sec,scene:x.scene,pos:0,talks:false,voice:false,last:null,prompt:'',firstPrompt:'',lastPrompt:'',lines:[]});
+ const at={};F.scenes.forEach((c,i)=>at[c.id]=i);all.forEach(s=>{const x=one(s.id);s.sc=x.scene in at?x.scene:s.scene;s.at=x.pos??s.pos;by[s.id]=s});
+ LINE=all.filter(s=>s.sc in at).sort((a,b)=>at[a.sc]-at[b.sc]||a.at-b.at||(a.id<b.id?-1:1));let c=0;LINE.forEach(s=>{s.start=c;c+=s.film})}
+const inScene=id=>LINE.filter(s=>s.sc===id),inChapter=n=>LINE.filter(s=>sceneOf(s).chapter===n),sceneOf=s=>F.scenes.find(c=>c.id===s.sc),time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+/* put a shot in a scene right after another shot (null: first in the scene) */
+function place(id,sc,after){const l=inScene(sc).filter(s=>s.id!==id),i=after?l.findIndex(s=>s.id===after)+1:0,a=l[i-1]?.at,b=l[i]?.at;edit(id,{scene:sc,pos:a==null?(b??1000)-1000:b==null?a+1000:(a+b)/2})}
+function step(s,d){const l=inScene(s.sc),i=l.indexOf(s),c=F.scenes.findIndex(x=>x.id===s.sc);if(d<0)i?place(s.id,s.sc,l[i-2]?.id):c&&place(s.id,F.scenes[c-1].id,inScene(F.scenes[c-1].id).at(-1)?.id);else i<l.length-1?place(s.id,s.sc,l[i+1].id):F.scenes[c+1]&&place(s.id,F.scenes[c+1].id,null)}
+const BK={first:'מנה ראשונה',fix:'תיקונים',add:'השלמות'};
+const batches=()=>[...F.batches.map(b=>({...b,kind:'first'})),...Object.entries(notes).filter(([,x])=>x.shots).map(([n,x])=>({n,...x,title:BK[x.kind]}))].sort((a,b)=>a.n-b.n);
+const batchOf=n=>batches().find(b=>b.n===n),shotsOf=b=>b.shots.map(i=>by[i]).filter(Boolean),tags=s=>batches().filter(b=>b.shots.includes(s.id));
+const sent=s=>batches().some(b=>b.kind!=='first'&&b.shots.includes(s.id)&&b.at>(one(s.id).said||0));
+const toFix=()=>LINE.filter(s=>state(s)==='fix'&&!sent(s)),toAdd=()=>LINE.filter(s=>s.fresh&&!tags(s).length);
+function openBatch(list,kind){if(!live)return say('עוד אין חיבור לשמירה. המנה לא נפתחה',1);const parts=[[]];list.forEach(s=>{if(images([...parts.at(-1),s]).length>14)parts.push([]);parts.at(-1).push(s)});
+ let n=Math.max(...batches().map(b=>+b.n)),first;parts.forEach(l=>{const id=String(++n).padStart(2,'0');first||=id;notes[id]={kind,shots:l.map(s=>s.id),at:Date.now()};store('batches',id,notes[id])});location.hash='b-'+first}
+function setNote(n,v){if(!live)return say('עוד אין חיבור לשמירה. השינוי לא נשמר',1);notes[n]={...notes[n],note:v};store('batches',n,notes[n])}
+function addShot(s){if(!live)return say('עוד אין חיבור לשמירה. השוט לא נוסף',1);let k=1;while(by['N'+String(k).padStart(2,'0')])k++;const id='N'+String(k).padStart(2,'0'),l=inScene(s.sc),b=l[l.indexOf(s)+1]?.at;edit(id,{fresh:{he:'שוט חדש',sec:6},scene:s.sc,pos:b==null?s.at+1000:(s.at+b)/2});location.hash='s-'+id}
+const lastOf=s=>one(s.id).last??s.last,promptOf=s=>one(s.id).prompt??s.prompt,pack=()=>PACK[set.pack]||PACK.standard;
+
+/* saving: one write at a time per document, always the newest content */
+const jobs={};let busy=0;
+function store(col,id,data){const p=col+'/'+id,j=jobs[p]=jobs[p]||{};j.data=data;if(j.run)return;
+ j.run=(async()=>{busy++;say('שומר');try{while(j.data){const d=j.data;j.data=null;try{await db.doc(p).set(d)}catch(e){if(e.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,900+Math.random()*900));await db.doc(p).set(d)}}
+  if(!--busy)say('הכול נשמר')}catch(e){busy--;say('לא נשמר: '+(e.message||e.code),1)}finally{j.run=null}})()}
+function edit(id,patch){if(!live)return say('עוד אין חיבור לשמירה. השינוי לא נשמר',1);const x={...one(id),...patch,at:Date.now()};for(const k in x)if(x[k]===undefined)delete x[k];shots[id]=x;rebuild();store('shots',id,x);paint()}
+function saveTake(t){const{id,...d}=t;takes[id]=t;store('takes',id,d);paint()}
+
+/* text for Grok */
+const png=k=>k+'.png';
+function images(l){const o=[];l.forEach(s=>[s.id+'_first',lastOf(s)].forEach(k=>k&&!o.includes(k)&&o.push(k)));return o}
+const shotText=s=>`=== SHOT ${s.id} | ${s.sec} seconds`+NL+`First frame: ${png(s.id+'_first')}`+NL+(lastOf(s)?`Last frame: ${png(lastOf(s))}`:'Last frame: none (first frame only)')+NL+promptOf(s);
+function master(l,n){const im=images(l);return `You are my animation agent for a 3D Pixar-style animated film. ${n?`This is batch ${+n}. `:''}I attached ${im.length} images; the file names are the key: ${im.map(png).join(', ')}.
+
+TASK
+Make ${l.length} separate image-to-video clip${l.length>1?'s':''}, one per shot below, in this order. 16:9, highest available quality, the exact length written for each shot. Do not merge shots, do not skip shots, do not add cuts inside a shot. Work through the whole list without stopping to ask. Name or title each clip by its shot number.
+
+FIRST AND LAST FRAME
+Each clip starts exactly on its first frame and ends exactly on its last frame. Use both images as locked start and end frames, so the face, age, clothing, props and colors stay identical from beginning to end. The same image may be the last frame of one shot and the first frame of another: that is intentional. The movement between them is natural and continuous, never a morph or a dissolve.
+
+RULES FOR EVERY SHOT
+- Stylized 3D Pixar look, exactly like the images. Keep the exact faces, beards, hair coverings, clothing and colors. No new people, no new objects.
+- Dialogue is spoken in HEBREW, only the words in quotes, word for word, at the times written. The voice is heard only, never written on screen. Only the named character moves the lips; everyone else keeps a closed mouth.
+- No narrator, no background music. Natural ambient sound and effects only. Narration, off-screen voices and final voices are added in editing.
+- No text, letters, subtitles or captions anywhere.
+- No crosses, churches, domes or religious symbols. No physical contact between men and women. No blood or wounds.
+- Realistic, restrained acting. Hands have five fingers and move naturally.
+
+SHOTS
+${l.map(shotText).join(NL+NL)}
+
+When you finish, list the shot numbers you made and any shot that failed.`}
+const noteText=s=>{const x=one(s.id);return `${s.id} [${STATE[state(s)]}]`+(x.flags?.length?` (${x.flags.join(', ')})`:'')+(x.note?': '+x.note:'')};
+async function copy(t,b){try{await navigator.clipboard.writeText(t);const o=b.dataset.o||=b.textContent;b.textContent='הועתק';setTimeout(()=>b.textContent=o,1500)}
+ catch{$('#manual')?.remove();const a=document.createElement('textarea');a.id='manual';a.className='en';a.value=t;a.setAttribute('aria-label','טקסט להעתקה');b.parentElement.after(a);a.focus();a.select();say('ההעתקה נחסמה. הטקסט מסומן, אפשר להעתיק ידנית',1)}}
+
+/* our recorded voice over the muted clip */
+let voice=null,ours=false;
+const hush=()=>{if(voice){voice.pause();voice=null}};
+function dub(s){hush();const v=$('#vid');if(!v)return;v.muted=ours&&!!s.voice;if(!v.muted)return;const a=voice=new Audio(),go=()=>{if(voice!==a)return;a.src=sound[s.id];a.currentTime=v.currentTime;a.playbackRate=v.playbackRate;if(!v.paused)a.play().catch(()=>{})};if(sound[s.id])go();else hear(s).then(go,()=>say('ההקלטה לא נטענה',1))}
+/* the voices of a chapter are one file; each shot is a slice of its bytes */
+const sound={},reels={};
+async function hear(s){const c=s.id.slice(0,2);reels[c]||=fetch(`v/${c}.mp3`).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()});const b=await reels[c].catch(e=>{delete reels[c];throw e});return sound[s.id]||=URL.createObjectURL(new Blob([b.slice(s.voice[0],s.voice[0]+s.voice[1])],{type:'audio/mpeg'}))}
+
+/* screens */
+let html='';
+/* redraw only when something changed, and give the focus back */
+function put(h){if(h===html)return false;html=h;const k=document.activeElement?.dataset?.k;app.innerHTML=h;if(k)$(`[data-k="${CSS.escape(k)}"]`)?.focus({preventScroll:true});return true}
+const cells=l=>`<div class="cells">${l.map(s=>`<a class="${state(s)}" href="#s-${s.id}" title="${s.id}, ${STATE[state(s)]}: ${esc(s.he)}" aria-label="שוט ${s.id}, ${STATE[state(s)]}"></a>`).join('')}</div>`;
+const open=new Set(),shut=new Set();let moving='',drag='',ready=false;
+function leaf(s){const l=tk(s.id),st=state(s),o=open.has('t'+s.id);
+ return `<li data-s="${s.id}" draggable="true"><div class="leaf ${moving===s.id?'moving':''}"><a href="#s-${s.id}" tabindex="-1" aria-hidden="true">${has(s.id+'_first')?`<img alt="" loading="lazy" draggable="false" src="${img(s.id+'_first')}">`:'<u></u>'}</a><div><a class="t" href="#s-${s.id}" draggable="false"><span class="ltr">${s.id}</span> ${esc(s.he)}</a><div class="meta"><span><i class="s ${st}"></i>${STATE[st]}</span><span class="ltr">${time(s.start)}</span>${tags(s).map(b=>`<a href="#b-${b.n}">מנה ${+b.n}</a>`).join('')}${l.length?`<button class="tog" data-k="t${s.id}" aria-expanded="${o}">${l.length===1?'טייק אחד':l.length+' טייקים'}</button>`:''}</div></div>
+ ${moving?(moving===s.id?'':`<button data-k="p${s.id}" data-after="${s.id}" data-sc="${s.sc}">אחריו</button>`):`<button data-k="m${s.id}" data-move="${s.id}" aria-label="הזזת שוט ${s.id}">הזזה</button>`}</div>
+ ${o&&l.length?`<ul>${l.map((y,i)=>`<li class="small" style="padding-block:10px"><a class="tag" href="#s-${s.id}" data-take="${esc(y.id)}" data-of="${s.id}">טייק ${i+1}</a> ${y===pick(s)?'<b>נבחר</b> ':''}<span class="mut">${KIND[y.kind]||''}${y.batch?`, מנה ${+y.batch}`:''}</span></li>`).join('')}</ul>`:''}</li>`}
+function tree(){const c={};LINE.forEach(s=>{const k=state(s);c[k]=(c[k]||0)+1});const next=LINE.find(s=>state(s)==='wait');
+ if(!ready&&next){ready=true;open.add('c'+sceneOf(next).chapter)}
+ if(!put(`${moving?`<div class="bar row" role="status"><span>מזיזים את <span class="ltr">${moving}</span>. בוחרים אחרי מי הוא יבוא.</span><button data-k="cancel" id="cancel">ביטול</button></div>`:''}<div class="top"><div><h1>${c.wait?(c.wait===1?'שוט אחד מחכה לבדיקה':`${c.wait} שוטים מחכים לבדיקה`):'אין שוטים שמחכים לבדיקה'}</h1><p class="mut" style="margin-top:8px">${F.chapters.length} פרקים, ${F.scenes.length} סצנות, ${LINE.length} שוטים, ${(LINE.reduce((a,s)=>a+s.film,0)/60).toFixed(1)} דקות</p></div>${next?`<a class="btn main" href="#s-${next.id}">להתחיל בבדיקה</a>`:''}</div>
+ <div class="tot">${Object.keys(STATE).reverse().map(k=>`<span><i class="s ${k}"></i><b>${c[k]||0}</b> ${STATE[k]}</span>`).join('')}</div>
+ <ul class="tree">${F.chapters.map(h=>{const l=inChapter(h.n),o=open.has('c'+h.n);return `<li><div class="node"><button class="tog ch" data-k="c${h.n}" aria-expanded="${o}"><span class="ltr">${h.n}</span> ${esc(h.title)}</button>${o?`<span class="mut small">${l.length} שוטים</span>`:cells(l)}</div>
+ ${o?`<ul>${F.scenes.filter(x=>x.chapter===h.n).map(x=>{const q=inScene(x.id),z=!shut.has('x'+x.id);return `<li><div class="node"><button class="tog" data-k="x${x.id}" aria-expanded="${z}">${esc(x.title)}</button><span class="mut small">${q.length===1?'שוט אחד':q.length+' שוטים'}</span>${moving?`<button data-k="f${x.id}" data-after="" data-sc="${x.id}">בתחילת הסצנה</button>`:''}</div>${z?`<ul>${q.map(leaf).join('')}</ul>`:''}</li>`}).join('')}</ul>`:''}</li>`}).join('')}</ul>`))return;
+ $$('.tog').forEach(b=>b.onclick=()=>{const k=b.dataset.k,set=k[0]==='x'?shut:open;set.has(k)?set.delete(k):set.add(k);tree()});
+ $$('[data-move]').forEach(b=>b.onclick=()=>{moving=b.dataset.move;tree()});$('#cancel')&&($('#cancel').onclick=()=>{moving='';tree()});
+ $$('[data-sc]').forEach(b=>b.onclick=()=>{const m=moving;moving='';place(m,b.dataset.sc,b.dataset.after||null);tree()});
+ $$('[data-take]').forEach(a=>a.onclick=()=>{if(live)edit(a.dataset.of,{take:a.dataset.take,seen:tk(a.dataset.of).at(-1).id})});
+ const off=()=>$$('.leaf.over').forEach(x=>x.classList.remove('over'));
+ $$('li[data-s]').forEach(li=>{const id=li.dataset.s,box=$('.leaf',li);li.ondragstart=e=>{drag=id;e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move'};li.ondragend=()=>{drag='';off();paint()};
+  li.ondragover=e=>{if(drag&&drag!==id){e.preventDefault();off();box.classList.add('over')}};li.ondrop=e=>{e.preventDefault();const m=drag;drag='';off();if(m&&m!==id)place(m,by[id].sc,id)}})}
+function batchList(){const l=batches(),f=toFix(),a=toAdd();if(!put(`<div class="top"><div><h1>${l.length} מנות עבודה</h1><p class="mut" style="margin-top:8px">מספר המנה הוא סדר העבודה בלבד. המקום בסרט נקבע בעץ.</p></div><div class="row"><button id="nf" class="${f.length?'main':''}" ${f.length?'':'disabled'}>מנת תיקונים (${f.length})</button><button id="na" ${a.length?'':'disabled'}>מנת השלמות (${a.length})</button></div></div>
+ <table><tr><th>מנה</th><th>תוכן</th><th>שוטים</th></tr>${[...l].reverse().map(b=>`<tr><td><a class="btn" href="#b-${b.n}">${+b.n}</a></td><td>${esc(b.title)}${b.kind==='first'?'':`<br><span class="mut small">${new Date(b.at).toLocaleDateString('he-IL')}</span>`}</td><td>${cells(shotsOf(b))}</td></tr>`).join('')}</table>`))return;
+ $('#nf').onclick=()=>openBatch(toFix(),'fix');$('#na').onclick=()=>openBatch(toAdd(),'add')}
+function batchPage(n){const b=batchOf(n);if(!b)return put('<p class="mut">המנה לא נמצאה.</p>');const list=shotsOf(b);
+ if(!put(`<div class="top"><div><h1>מנה ${+n}: ${esc(b.title)}</h1><p class="mut" style="margin-top:8px">${list.length} שוטים, ${images(list).length} תמונות</p></div><div class="row"><button class="main" id="cpm">פרומפט מאסטר</button><button id="cpn">העתקת התיקונים</button></div></div>
+ <div class="two"><ul class="tree">${list.map(s=>`<li><div class="leaf"><a href="#s-${s.id}" tabindex="-1" aria-hidden="true">${has(s.id+'_first')?`<img alt="" loading="lazy" src="${img(s.id+'_first')}">`:'<u></u>'}</a><div><a class="t" href="#s-${s.id}"><span class="ltr">${s.id}</span> ${esc(s.he)}</a><div class="meta"><span><i class="s ${state(s)}"></i>${STATE[state(s)]}</span><span>${esc(F.chapters.find(c=>c.n===sceneOf(s).chapter).title)}, ${esc(sceneOf(s).title)}</span></div></div></div></li>`).join('')}</ul>
+ <div class="col"><div class="drop" id="drop"><p>אפשר להעלות את כל הסרטונים של המנה יחד. כל סרטון משויך לשוט לפי הפריים הפותח.</p><input type="file" id="ups" multiple accept="video/mp4,video/webm"><label class="btn" for="ups" style="margin-top:8px">בחירת סרטונים</label><p id="upmsg" role="status"></p></div><div><label for="bn"><h3>הערה לכל המנה</h3></label><textarea id="bn">${esc(b.note||notes[n]?.note)}</textarea></div>${b.kind==='first'?'':'<div><button id="bdel">ביטול המנה</button></div>'}</div></div>`))return;
+ $('#cpm').onclick=e=>copy(master(shotsOf(batchOf(n)),n),e.target);$('#cpn').onclick=e=>copy(`תיקונים: מנה ${+n}, ${b.title}`+NL+(notes[n]?.note?notes[n].note+NL:'')+list.map(noteText).join(NL),e.target);
+ $('#bn').onchange=e=>setNote(n,e.target.value);$('#ups').onchange=e=>{upload([...e.target.files],list,null,n);e.target.value=''};
+ const d=$('#drop');d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');upload([...e.dataTransfer.files],list,null,n)};
+ const x=$('#bdel');if(x)x.onclick=()=>sure(x,()=>{drop('batches',n,notes);location.hash='batches'})}
+function sure(b,f){if(!live)return;if(b.dataset.sure)return f();b.dataset.sure=b.textContent;b.textContent='בטוח?';setTimeout(()=>{b.textContent=b.dataset.sure;delete b.dataset.sure},3000)}
+function drop(col,id,o){delete o[id];db.doc(col+'/'+id).delete().then(()=>say('הוסר'),e=>say('לא הוסר: '+(e.message||e.code),1));rebuild();paint()}
+function fixes(){const l=LINE.filter(s=>state(s)==='fix');
+ if(!put(`<div class="top"><h1>${l.length?(l.length===1?'שוט אחד לתיקון':`${l.length} שוטים לתיקון`):'אין כרגע שוטים לתיקון'}</h1>${l.length?`<div class="row"><button class="main" id="nf" ${toFix().length?'':'disabled'}>לפתוח מנת תיקונים (${toFix().length})</button><button id="cpf">העתקת כל התיקונים</button></div>`:''}</div>${l.length?'':'<p class="mut">שוט שמסומן "תיקון" או "להחליף" מופיע כאן עד שעולה לו טייק חדש.</p>'}
+ ${l.map(s=>`<div class="line row"><a class="btn" href="#s-${s.id}"><span class="ltr">${s.id}</span></a><div style="flex:1 1 260px"><b>${esc(s.he)}</b><p style="white-space:pre-line">${esc([one(s.id).flags?.join(', '),one(s.id).note].filter(Boolean).join(NL)||'בלי הסבר')}</p></div><button data-g="${s.id}">פרומפט לטייק חדש</button></div>`).join('')}`))return;
+ const nf=$('#nf');if(nf)nf.onclick=()=>openBatch(toFix(),'fix');const b=$('#cpf');if(b)b.onclick=()=>copy('תיקונים, '+F.title+NL+l.map(noteText).join(NL),b);$$('[data-g]').forEach(x=>x.onclick=()=>copy(master([by[x.dataset.g]]),x))}
+function takesPage(){const p=pack(),min=LINE.reduce((a,s)=>a+s.film,0)/60,all=Object.values(takes),im=images(LINE).length;
+ const rows=LINE.filter(s=>tk(s.id).length),extra=rows.reduce((a,s)=>a+Math.max(0,counted(s.id)-p.takes),0);
+ const bar=(he,n,q)=>`<div><div class="row" style="justify-content:space-between"><b>${he}</b><span>${n} מתוך ${q} כלולים${n>q?`, ${n-q} מעבר`:''}</span></div><div class="meter ${n>q?'over':''}"><i style="width:${q?Math.min(100,n/q*100):100}%"></i></div></div>`;
+ const qs=Math.floor(p.shots*min),qi=Math.floor(p.images*min),cost=Math.max(0,LINE.length-qs)*PRICE.shot+(set.count==='images'?Math.max(0,im-qi)*PRICE.image:0);
+ if(!put(`<div class="top"><div><h1>${all.length} טייקים עד עכשיו</h1><p class="mut" style="margin-top:8px">${rows.length} שוטים עם סרטון. ${extra?`${extra} טייקים מעבר למה שכלול.`:'אף שוט לא עבר את מספר הטייקים הכלול.'}</p></div><div class="row"><label>חבילה <select id="pack">${Object.entries(PACK).map(([k,v])=>`<option value="${k}" ${set.pack===k?'selected':''}>${v.he}, ${v.takes} טייקים לשוט</option>`).join('')}</select></label><label>ספירה <select id="cnt"><option value="shots" ${set.count==='shots'?'selected':''}>לפי שוט, הפריימים כלולים</option><option value="images" ${set.count==='images'?'selected':''}>לפי תמונות ושוטים</option></select></label></div></div>
+ <div class="two"><div class="col"><h2>הסרט מול החבילה</h2>${bar('שוטים מונפשים',LINE.length,qs)}${set.count==='images'?bar('תמונות',im,qi):''}<p><b class="big" style="font-size:30px">${cost.toLocaleString('he-IL')} ₪</b><br><span class="mut">שווי התוספת לפי המחירון: שוט ${PRICE.shot} ₪${set.count==='images'?`, תמונה ${PRICE.image} ₪`:''}. לידיעה בלבד, לא נוצר חיוב.</span></p></div>
+ <div class="col"><h2>לפי סיבה</h2><table>${Object.entries(KIND).map(([k,v])=>`<tr><td>${v}</td><td>${all.filter(t=>t.kind===k).length}</td></tr>`).join('')}</table></div></div>
+ <h2 style="margin:28px 0 10px">לפי שוט</h2><table><tr><th>שוט</th><th>נוצרו</th><th>נספרים</th><th>נשארו</th></tr>${rows.map(s=>{const c=counted(s.id);return `<tr><td><a href="#s-${s.id}" style="color:inherit"><span class="ltr">${s.id}</span></a></td><td>${tk(s.id).length}</td><td>${c}</td><td>${c>p.takes?`<b style="color:var(--fix)">${c-p.takes} מעבר</b>`:p.takes-c}</td></tr>`}).join('')||'<tr><td colspan="4">עוד אין סרטונים.</td></tr>'}</table>`))return;
+ const up=()=>{if(!live)return say('עוד אין חיבור לשמירה. השינוי לא נשמר',1);set={pack:$('#pack').value,count:$('#cnt').value};store('settings','main',set);takesPage()};$('#pack').onchange=up;$('#cnt').onchange=up}
+
+function stage(s){const sc=sceneOf(s),ch=F.chapters.find(c=>c.n===sc.chapter),list=inChapter(ch.n),k=LINE.indexOf(s),was=$$('details').map(d=>d.open),same=drawn.id===s.id,y0=scrollY;html='';drawn={id:s.id,sig:sig(s)};
+ app.innerHTML=`<div class="stage"><div class="in"><div class="film" id="strip">${list.map(x=>`<a href="#s-${x.id}" data-c="${x.id}" ${x===s?'aria-current="true"':''}>${has(x.id+'_first')?`<img alt="" loading="lazy" src="${img(x.id+'_first')}">`:'<u></u>'}<span>${x.id}</span></a>`).join('')}</div><div id="screen"></div>
+ <div class="row" style="margin-top:10px"><button id="prev" ${k?'':'disabled'}>הקודם</button><button id="next" ${k<LINE.length-1?'':'disabled'}>הבא</button><button id="mark">הערה ברגע הזה</button><button id="ours" aria-pressed="${ours}" ${s.voice?'':'disabled'}>הקול שלנו</button><button id="slow" aria-pressed="false">חצי מהירות</button><button id="all" aria-pressed="${playing}">ניגון ברצף</button></div></div></div>
+ <div class="two"><div class="col"><div><h2><span class="ltr">${s.id}</span> ${esc(s.he)}</h2><p class="mut" style="margin-top:6px"><a class="tag" href="#tree">${esc(ch.title)}</a>, ${esc(sc.title)}. שוט ${inScene(sc.id).indexOf(s)+1} מתוך ${inScene(sc.id).length} בסצנה, מתחיל ב־<span class="ltr">${time(s.start)}</span>. קליפ של ${s.sec} שניות, ${s.film} בסרט.${tags(s).map(b=>` <a class="tag" href="#b-${b.n}">מנה ${+b.n}</a>`).join('')}</p></div>${s.fresh?`<div class="row"><label style="flex:1 1 240px">מה קורה בשוט<br><input id="fhe" style="width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);padding:9px 10px" value="${esc(s.he)}"></label><label>אורך<br><select id="fsec">${[4,6,8,10].map(n=>`<option ${n===s.sec?'selected':''}>${n}</option>`).join('')}</select></label></div>`:''}
+ <div class="say" role="group" aria-label="החלטה">${Object.entries(SAY).map(([a,t])=>`<button class="${a}" data-say="${a}">${t}</button>`).join('')}</div>
+ <div><h3>מה לתקן</h3><div class="flags">${FLAGS.map(f=>`<button data-f="${f}">${f}</button>`).join('')}</div></div>
+ <div><label for="note"><h3>הערות לשוט</h3></label><textarea id="note"></textarea><div class="marks" id="marks"></div></div>
+ ${s.lines.length?`<div><h3>הטקסט</h3>${s.lines.map(l=>`<p class="line"><b>${esc(l.who)}:</b> ${esc(l.text)} <span class="mut small">${l.kind}, <span class="ltr">${l.at.toFixed(1)}-${l.end.toFixed(1)}</span></span></p>`).join('')}<div id="heard"></div><audio controls id="aud" aria-label="ההקלטה שלנו"></audio></div>`:'<p class="mut">שוט שקט, בלי דיבור.</p>'}</div>
+ <div class="col"><div style="position:relative"><h3>טייקים</h3><p class="mut" id="left"></p><div id="takes"></div><input type="file" id="up" accept="video/mp4,video/webm"><label class="btn" for="up" style="margin-top:10px">העלאת טייק לשוט הזה</label></div>
+ <div><h3>פריים פותח וסוגר</h3><div class="pair" id="pair"></div><div class="row" style="margin-top:8px"><button id="p1">פרומפט לפותח</button><button id="p2">פרומפט לסוגר</button></div></div>
+ <details><summary>פרומפט ההנפשה</summary><textarea class="en" id="prompt" aria-label="פרומפט ההנפשה"></textarea><div class="row" style="margin-top:8px"><button id="cp1">העתקה לגרוק</button><button id="back">הנוסח המקורי</button></div></details>
+ <details><summary>מקום בתסריט</summary><div class="col" style="gap:12px;padding-top:6px"><div class="row"><button id="up1">אחד קודם</button><button id="dn1">אחד הלאה</button><button id="orig" ${one(s.id).pos==null||s.fresh?'hidden':''}>המקום המקורי</button></div><label>סצנה<br><select id="tosc">${F.scenes.map(x=>`<option value="${x.id}" ${x.id===s.sc?'selected':''}>${x.chapter}, ${esc(x.title)}</option>`).join('')}</select></label><div class="row"><button id="addsh">הוספת שוט חדש אחרי זה</button>${s.fresh?'<button id="delsh">מחיקת השוט</button>':''}</div></div></details></div></div>`;
+ const go=d=>{const n=LINE[LINE.indexOf(by[s.id])+d];if(n)location.hash='s-'+n.id};
+ $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);$('#ours').onclick=e=>{ours=!ours;e.target.setAttribute('aria-pressed',ours);dub(s)};
+ $('#slow').onclick=e=>{const v=$('#vid');if(!v)return;const on=v.playbackRate===1;v.playbackRate=on?.5:1;if(voice)voice.playbackRate=v.playbackRate;e.target.setAttribute('aria-pressed',on)};
+ $('#all').onclick=e=>{playing=!playing;e.target.setAttribute('aria-pressed',playing);const v=$('#vid');if(playing&&v)v.play().catch(()=>{})};
+ const note=$('#note');let tm=null;const keep=()=>{clearTimeout(tm);tm=null;if(note.value!==(one(s.id).note||''))edit(s.id,{note:note.value||undefined})};
+ note.oninput=()=>{clearTimeout(tm);tm=setTimeout(keep,700);marks()};note.onblur=keep;flush=()=>{if(tm)keep()};
+ $('#mark').onclick=()=>{const v=$('#vid');v.pause();note.value+=(note.value&&!note.value.endsWith(NL)?NL:'')+`[${clock(v.currentTime)}] `;note.focus();note.setSelectionRange(note.value.length,note.value.length);note.oninput()};
+ $('#marks').onclick=e=>{const t=e.target.closest('[data-t]'),v=$('#vid');if(t&&v){v.currentTime=+t.dataset.t;v.scrollIntoView({block:'center'})}};
+ $$('[data-say]').forEach(x=>x.onclick=()=>{const a=x.dataset.say,t=tk(s.id).at(-1),off=one(s.id).status===a&&state(s)!=='wait';edit(s.id,off?{status:undefined,on:undefined,said:undefined}:{status:a,said:Date.now(),on:t?.id,take:pick(s)?.id,seen:t?.id})});
+ $$('[data-f]').forEach(x=>x.onclick=()=>{const f=one(s.id).flags||[],v=x.dataset.f;edit(s.id,{flags:f.includes(v)?f.filter(y=>y!==v):[...f,v]})});
+ $('#p1').onclick=e=>copy(s.firstPrompt,e.target);$('#p2').onclick=e=>copy(s.lastPrompt,e.target);$('#cp1').onclick=e=>copy(master([by[s.id]]),e.target);
+ const pr=$('#prompt');pr.value=promptOf(s);pr.onchange=()=>edit(s.id,{prompt:pr.value===s.prompt?undefined:pr.value});$('#back').onclick=()=>{pr.value=s.prompt;edit(s.id,{prompt:undefined})};
+ $('#up').onchange=e=>{upload([...e.target.files],[s],s);e.target.value=''};
+ const moved=f=>{f();if(live)stage(by[s.id])};$('#up1').onclick=()=>moved(()=>step(by[s.id],-1));$('#dn1').onclick=()=>moved(()=>step(by[s.id],1));$('#orig').onclick=()=>moved(()=>edit(s.id,{pos:undefined,scene:undefined}));
+ $('#tosc').onchange=e=>moved(()=>place(s.id,e.target.value,inScene(e.target.value).at(-1)?.id));$('#addsh').onclick=()=>addShot(by[s.id]);
+ if(s.fresh){const up=()=>edit(s.id,{fresh:{he:$('#fhe').value.trim()||'שוט חדש',sec:+$('#fsec').value}});$('#fhe').onchange=$('#fsec').onchange=up;$('#delsh').onclick=e=>sure(e.target,()=>{if(tk(s.id).length)return say('קודם מסירים את הטייקים של השוט',1);drop('shots',s.id,shots);location.hash='tree'})}
+ const st=$('#strip'),cur=$('[aria-current]',st),r=st.getBoundingClientRect(),q=cur.getBoundingClientRect();st.scrollLeft+=q.left+q.width/2-r.left-r.width/2;
+ const au=$('#aud');if(au&&s.voice)hear(s).then(u=>au.src=u,()=>say('ההקלטה לא נטענה',1));
+ if(same){$$('details').forEach((d,i)=>d.open=!!was[i]);scrollTo(0,y0)}
+ shown=null;patch(s)}
+let shown=null,drawn={};
+// what the fixed part of the shot screen was drawn from
+const sig=s=>inChapter(sceneOf(s).chapter).map(x=>x.id)+'|'+s.start+s.sc+tags(s).map(b=>b.n)+(s.fresh?s.he+s.sec:'');
+function marks(){const m=$('#marks');if(m)m.innerHTML=[...$('#note').value.matchAll(/\[(\d+):(\d+\.\d)\]([^\n]*)/g)].map(a=>`<button data-t="${+a[1]*60+ +a[2]}"><span class="ltr">${a[1]}:${a[2]}</span> ${esc(a[3])}</button>`).join('')}
+function patch(s){const x=one(s.id),l=tk(s.id),t=pick(s),st=state(s),p=pack(),c=counted(s.id),key=t?t.id:has(s.id+'_first')?'img':'none';
+ $$('[data-c]').forEach(a=>{const y=by[a.dataset.c];if(y)a.className=state(y)});
+ if(shown!==key){shown=key;const el=$('#screen');
+  if(t){el.innerHTML='<video id="vid" controls playsinline preload="metadata"></video>';const v=$('#vid');v.src=t.src;if(has(s.id+'_first'))v.poster=img(s.id+'_first');
+   v.onplay=v.onplaying=()=>{if(voice&&!v.paused){if(Math.abs(voice.currentTime-v.currentTime)>.15)voice.currentTime=v.currentTime;voice.play().catch(()=>{})}};v.onpause=v.onwaiting=()=>voice&&voice.pause();v.onseeked=()=>{if(voice)voice.currentTime=v.currentTime};
+   v.onerror=()=>say('הסרטון לא נטען. נסה לרענן את הדף',1);v.onended=()=>{if(!playing)return;const n=LINE.slice(LINE.indexOf(by[s.id])+1).find(y=>tk(y.id).length);if(n)location.hash='s-'+n.id;else{playing=false;$('#all').setAttribute('aria-pressed',false)}};dub(s);if(playing)v.play().catch(()=>{})}
+  else{hush();el.innerHTML=key==='img'?`<img class="no" alt="פריים פותח" src="${img(s.id+'_first')}">`:'<div class="no">עוד אין תמונות לשוט הזה</div>'}}
+ $('#mark').disabled=$('#slow').disabled=!t;
+ $$('[data-say]').forEach(b=>b.setAttribute('aria-pressed',x.status===b.dataset.say&&st!=='wait'));$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',!!x.flags?.includes(b.dataset.f)));
+ const n=$('#note');if(document.activeElement!==n){flush();n.value=one(s.id).note||''}marks();
+ $('#left').textContent=l.length?`${c} נספרים מתוך ${p.takes} כלולים${c>p.takes?`, ${c-p.takes} מעבר`:''}`:'עוד אין סרטון לשוט הזה.';
+ if(!document.activeElement.matches('#takes select')){$('#takes').innerHTML=l.map((y,i)=>`<div class="take"><button data-pick="${esc(y.id)}" aria-pressed="${y===t}">טייק ${i+1}</button><span class="small mut" style="overflow-wrap:anywhere">${y.batch?`מנה ${+y.batch}<br>`:''}${esc(y.name)}</span><button data-del="${esc(y.id)}" aria-label="הסרת טייק ${i+1}">הסרה</button><select data-kind="${esc(y.id)}" aria-label="סיבת טייק ${i+1}">${Object.entries(KIND).map(([a,v])=>`<option value="${a}" ${y.kind===a?'selected':''}>${v}</option>`).join('')}</select></div>`).join('');
+  $$('[data-pick]').forEach(b=>b.onclick=()=>edit(s.id,{take:b.dataset.pick,seen:tk(s.id).at(-1).id}));$$('[data-kind]').forEach(b=>b.onchange=()=>{b.blur();if(live)saveTake({...takes[b.dataset.kind],kind:b.value})});
+  $$('[data-del]').forEach(b=>b.onclick=()=>sure(b,()=>drop('takes',b.dataset.del,takes)))}
+ const h=$('#heard');if(h)h.innerHTML=t&&s.talks?`<p class="line"><b>מה שומעים בסרטון:</b> ${esc(t.heard||'עוד לא תומלל')}</p>`:'';
+ const im=(k,he)=>`<figure>${k&&has(k)?`<img alt="${he}" src="${img(k)}">`:'<u></u>'}<figcaption class="small">${he} <span class="ltr mut">${esc(k||'אין')}</span></figcaption></figure>`;$('#pair').innerHTML=im(s.id+'_first','פותח')+im(lastOf(s),'סוגר')}
+
+/* uploads: each clip finds its shot by the opening picture */
+async function gray(file){const v=document.createElement('video'),u=URL.createObjectURL(file);v.muted=v.playsInline=true;v.preload='auto';
+ try{await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(Error('הקובץ לא נפתח כסרטון'));setTimeout(()=>no(Error('הקובץ לא נטען')),15000);v.src=u});
+  // halve step by step: one jump to 32x18 would sample only a few pixels
+  let a=v,w=v.videoWidth,h=v.videoHeight,x;do{w=w>64?w>>1:32;h=w===32?18:h>>1;const c=document.createElement('canvas');c.width=w;c.height=h;x=c.getContext('2d');x.drawImage(a,0,0,w,h);a=c}while(w>32);
+  const d=x.getImageData(0,0,32,18).data;return Array.from({length:576},(_,i)=>.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])}finally{URL.revokeObjectURL(u)}}
+function closest(g,list){const r=list.filter(s=>F.gray[s.id]).map(s=>{const b=atob(F.gray[s.id]);let d=0;for(let i=0;i<576;i++)d+=Math.abs(g[i]-b.charCodeAt(i));return[d/576,s]}).sort((a,b)=>a[0]-b[0]);return r.length&&r[0][0]<18&&(r.length<2||r[1][0]-r[0][0]>1.5)?r[0][1]:null}
+async function upload(files,list,fixed,batch){const tell=t=>{say(t);const o=$('#upmsg');if(o&&!fixed)o.textContent=t};if(!files.length)return;if(!live||!assets)return say('אי אפשר להעלות מכאן. צריך להיות מחובר לחשבון של בעל הדף',1);
+ const miss=[];let n=0;
+ for(const f of files){try{if(f.size>32*1048576)throw Error('גדול מ־32MB');tell(`מעלה ${n+miss.length+1} מתוך ${files.length}: ${f.name}`);const s=fixed||closest(await gray(f),list);if(!s)throw Error('לא זוהה שוט, אפשר להעלות מתוך השוט עצמו');
+  if(tk(s.id).some(t=>t.name===f.name&&t.size===f.size))throw Error('כבר קיים');
+  const a=await assets.upload(f.type?f:new Blob([f],{type:'video/mp4'})),id=db.collection('takes').doc().id;saveTake({id,shot:s.id,src:'/_blob/'+a.id,asset:a.id,name:f.name,size:f.size,kind:'try',batch:batch||tags(s).at(-1)?.n||'',heard:'',at:Date.now()});n++}catch(e){miss.push(f.name+' ('+(e.message||e.code)+')')}}
+ tell((n===1?'סרטון אחד נוסף.':`${n} סרטונים נוספו.`)+(miss.length?' לא נוספו: '+miss.join(', '):''))}
+
+/* routing and live data */
+const screen=()=>view.startsWith('b-')?batchPage(view.slice(2)):({fixes,takes:takesPage,batches:batchList}[view]||tree)();
+function route(){flush();flush=()=>{};hush();view=location.hash.slice(1)||'tree';if(!F)return;html='';moving='';drawn={};const s=view.startsWith('s-')&&by[view.slice(2)],top=s?'tree':view.startsWith('b-')?'batches':view;$$('nav a').forEach(a=>a.hash==='#'+top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(s)stage(s);else screen();scrollTo(0,0)}
+let due=0;function paint(){if(!F||due||drag)return;due=requestAnimationFrame(()=>{due=0;const s=view.startsWith('s-')&&by[view.slice(2)];const v=$('#vid'),typing=document.activeElement.matches('main input,main textarea,main select');if(s)!$('#screen')||drawn.id!==s.id||drawn.sig!==sig(s)&&!typing&&(!v||v.paused)?stage(s):patch(s);else if(!document.activeElement.matches('main select,main textarea'))screen()})}
+addEventListener('hashchange',route);addEventListener('pagehide',()=>flush());
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select,video,audio')||e.ctrlKey||e.metaKey||e.altKey||!view.startsWith('s-'))return;const v=$('#vid');if(e.key==='ArrowLeft')$('#next').click();else if(e.key==='ArrowRight')$('#prev').click();else if(e.key===' '&&v&&!e.target.matches('button,a,summary')){e.preventDefault();v.paused?v.play():v.pause()}});
+addEventListener('claude:export',e=>{if(F&&$('.tree')&&!view.startsWith('b-'))e.detail.setRows('.tree',LINE.map(s=>({'פרק':sceneOf(s).chapter,'סצנה':sceneOf(s).title,'שוט':s.id,'מתחיל':time(s.start),'מנות':tags(s).map(b=>+b.n).join(', '),'מה קורה':s.he,'מצב':STATE[state(s)],'הערה':one(s.id).note||'','טייקים':tk(s.id).length})))});
+(async()=>{
+ try{F=await(await fetch('film.json')).json()}catch(e){app.textContent='נתוני הסרט לא נטענו. נסה לרענן את הדף.';return say('הטעינה נכשלה',1)}
+ frames=new Set(F.frames);rebuild();route();say('מתחבר לשמירה');
+ const late=setTimeout(()=>say('עוד אין חיבור לשמירה. אפשר לצפות, אבל לא לשמור',1),10000);
+ db=await window.claude?.use('db');if(!db){clearTimeout(late);return say('צפייה בלבד. כדי לשמור צריך להיות מחובר לחשבון',1)}
+ window.claude.use('assets').then(a=>assets=a);
+ const need=new Set(['shots','takes','batches','settings']);
+ const sub=(col,f)=>db.collection(col).limit(1000).onSnapshot(q=>{f(q);rebuild();if(!q.metadata.fromCache&&need.delete(col)&&!need.size){live=true;clearTimeout(late);say('הכול נשמר')}paint()},()=>{clearTimeout(late);live=false;say('החיבור לשמירה נותק. רענן את הדף',1)});
+ // while our own write is on its way, keep our newer copy
+ const into=(col,o)=>q=>{const mine=id=>jobs[col+'/'+id]?.run,ids=new Set(q.docs.map(d=>d.id));for(const k in o)if(!ids.has(k)&&!mine(k))delete o[k];q.docs.forEach(d=>{if(!mine(d.id))o[d.id]={...d.data(),id:d.id}})};
+ sub('shots',into('shots',shots));sub('takes',into('takes',takes));sub('batches',into('batches',notes));sub('settings',q=>{const d=q.docs.find(x=>x.id==='main');if(d)set={...set,...d.data()}})
+})()
+}
+</script></body></html>
