@@ -6,6 +6,9 @@
 השדה האחרון הוא רשות: new = פריים סוגר חדש, או מספר שוט בפרק שהפריים הפותח שלו סוגר את השוט הזה.
 בלעדיו הסוגר נבחר לבד: השוט הבא שבו אותה דמות מדברת באותה סצנה (אם אין ביניהם שוט שקט), ואם אין, פריים סוגר חדש.
 
+סרטונים: כל mp4 בתיקייה "סרטונים_גרוק/מנה_NN" שליד המאגר משויך לבד לשוט שהפריים הפותח שלו דומה לו, ומוטמע בטופס מוקטן.
+כמה סרטונים לאותו שוט = כמה טייקים. השיוך נשמר ב־videos.json ואפשר לתקן שם ידנית (shot). heard = מה שנשמע בסרטון (clip_text.py).
+
 תמונות: frames/05-03_first.png ו־frames/05-03_last.png. כשהן קיימות הן נכנסות לטופס.
 הרצה:  python -X utf8 hasharsheret/grok/build.py [מספרי מנות]
 """
@@ -22,6 +25,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MASTER = ROOT / "timeline" / ("narration_master.wav" if (ROOT / "timeline" / "narration_master.wav").exists() else "narration_master.flac")
 MAX_IMAGES, GAP, PAD = 14, 0.35, 0.15
+CLIPS, CLIP_MAP, TAKES = ROOT.parent.parent / "סרטונים_גרוק", HERE / "videos.json", 4  # TAKES: כמה ניסיונות לשוט כלולים (חבילת סטנדרט)
+REVIEW = ROOT.parent.parent / "בקרת_איכות"
 PROPS = {
     "coat": ("REF_props_v1", "THE COAT: large roomy heavy warm-grey herringbone wool, knee-length, double-breasted, six large dark horn buttons, wide lapels, two big bulging patch pockets, dark-brown satin lining with a hidden pocket over the heart"),
     "neck": ("REF_props_v1", "THE NECKLACE: small oval slightly domed yellow-gold pendant on a thin gold chain, hand-engraved five-petal flower with one curved leaf on the front; the engraved back is never visible"),
@@ -138,7 +143,8 @@ def batches(chapters):
         for p, j in enumerate(cuts, 1):
             out.append(dict(chapter=c["num"], title=c["title"], part=p, parts=len(cuts), scenes=c["scenes"], shots=shots[i:j], all={s["id"]: s for s in shots}))
             i = j
-    for n, b in enumerate(out, 1):
+    # chapter 00 is the cold open: batch 0, so every later batch keeps its number
+    for n, b in enumerate(out, 0 if out[0]["chapter"] == "00" else 1):
         b["n"] = n
     return out
 
@@ -154,6 +160,37 @@ def uri(mime, data):
 @functools.lru_cache(None)
 def thumb(path, width):
     return uri("image/jpeg", ff(["-i", str(path), "-vf", f"scale={width}:-2", "-q:v", "5", "-f", "mjpeg"]))
+
+
+def gray(path):
+    raw = ff(["-i", str(path), "-map", "0:v:0", "-frames:v", "1", "-vf", "scale=64:36,format=gray", "-f", "rawvideo"])
+    return raw[:64 * 36]
+
+
+def clips(b):
+    """Videos of this batch by shot: {shot id: [take, ...]}, oldest take first."""
+    known = json.loads(CLIP_MAP.read_text(encoding="utf-8")) if CLIP_MAP.exists() else {}
+    firsts, out = None, {}
+    found = [v for d in CLIPS.glob(f"מנה_{b['n']:02d}*") for v in d.glob("*.mp4")] if CLIPS.exists() else []
+    for v in sorted(found, key=lambda v: (v.stat().st_mtime, v.name)):
+        key = f"{b['n']:02d}/{v.name}"
+        if key not in known:
+            firsts = firsts or {s["id"]: gray(p) for s in b["shots"] if (p := HERE / "frames" / f"{s['id']}_first.png").exists()}
+            g = gray(v)
+            score = sorted((sum(abs(x - y) for x, y in zip(g, f)) / len(g), i) for i, f in firsts.items())
+            sure = score and score[0][0] < 14 and (len(score) == 1 or score[1][0] - score[0][0] > 1.5)
+            known[key] = dict(shot=score[0][1] if sure else "", heard="")
+            print("  סרטון", v.name, "->", known[key]["shot"] or "לא זוהה, צריך לרשום shot ב־videos.json")
+        if known[key]["shot"]:
+            small = HERE / "batches" / f"{b['n']:02d}" / "clips" / f"{v.stem}.mp4"
+            if not small.exists() or small.stat().st_mtime < v.stat().st_mtime:
+                small.parent.mkdir(parents=True, exist_ok=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-map", "0:v:0", "-map", "0:a:0?", "-vf", "scale=854:-2", "-c:v", "libx264", "-crf", "27",
+                                "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(small)], check=True)
+            out.setdefault(known[key]["shot"], []).append(dict(name=v.name, src=uri("video/mp4", small.read_bytes()), heard=known[key].get("heard", "")))
+    if found:
+        CLIP_MAP.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return out
 
 
 def audio(shot):
@@ -216,7 +253,7 @@ def shot_prompt(s, scene):
 def build(b, total):
     folder = HERE / "batches" / f"{b['n']:02d}"
     folder.mkdir(parents=True, exist_ok=True)
-    shots, shared = [], {}
+    shots, shared, takes = [], {}, clips(b)
     for s in b["shots"]:
         scene = b["scenes"][s["scene"]]
         first, last = frame_prompts(s, scene)
@@ -227,7 +264,7 @@ def build(b, total):
         for r in names:
             shared[r] = thumb(ROOT / "refs" / f"{r}.png", 420)
         shots.append(dict(id=s["id"], scene=s["scene"], he=s["he"], sec=s["sec"], film=s["film"], refs=names, first=first, lastPrompt=last, last=s["last"],
-                          prompt=shot_prompt(s, scene), talks=s["talks"], audio=uri("audio/mpeg", mp3) if mp3 else None,
+                          prompt=shot_prompt(s, scene), talks=s["talks"], takes=takes.get(s["id"], []), audio=uri("audio/mpeg", mp3) if mp3 else None,
                           lines=[dict(who="קריין" if p["narrator"] else p["speaker"], text=p["text"], at=p["at"], end=round(p["at"] + p["dur"], 2),
                                       kind="קריינות" if p["narrator"] else "מחוץ לפריים" if p["off"] else "ליפסינק") for p in s["lines"]]))
     frames = {}
@@ -238,17 +275,22 @@ def build(b, total):
     used = {s["scene"] for s in b["shots"]}
     title = b["title"] + (f", חלק {'אבגד'[b['part'] - 1]}" if b["parts"] > 1 else "")
     # closing frames that live in the next batch still need to be attached here
-    data = dict(n=b["n"], total=total, chapter=b["chapter"], title=title, key=f"hasharsheret_grok_{b['chapter']}_{b['part']}", max=MAX_IMAGES,
+    data = dict(n=b["n"], total=total, chapter=b["chapter"], title=title, key=f"hasharsheret_grok_{b['chapter']}_{b['part']}", max=MAX_IMAGES, included=TAKES,
                 scenes=[dict(i=i, title=x["title"], light=x["light_he"]) for i, x in enumerate(b["scenes"]) if i in used],
                 shots=shots, refs=shared, frames=frames)
     html = (HERE / "form_template.html").read_text(encoding="utf-8")
-    html = html.replace("__TITLE__", f"מנה {b['n']:02d}: {title}").replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+    fill = lambda: html.replace("__TITLE__", f"מנה {b['n']:02d}: {title}").replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     name = f"מנה_{b['n']:02d}_{title.replace(', ', '_').replace(' ', '_').replace(':', '').replace(chr(39), '')}.html"
     out = HERE / "forms"
     out.mkdir(exist_ok=True)
     for old in out.glob(f"מנה_{b['n']:02d}_*.html"):
         old.unlink()
-    (out / name).write_text(html, encoding="utf-8", newline="\n")
+    if takes:  # the form with the videos stays outside git: it is several MB and grows with every take
+        REVIEW.mkdir(exist_ok=True)
+        (REVIEW / name).write_text(fill(), encoding="utf-8", newline="\n")
+        for s in shots:
+            s["takes"] = []
+    (out / name).write_text(fill(), encoding="utf-8", newline="\n")
     return name
 
 
