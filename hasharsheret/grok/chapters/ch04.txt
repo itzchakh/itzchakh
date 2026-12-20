@@ -1,10 +1,8 @@
-04 | הכיס והשרשרת
-= המעיל נפתח | LOC_kitchen_v1 | warm morning window light, slightly softer and lower | אור בוקר חם מהחלון, מעט רך יותר
-- פרידה עוטפת את התינוקת בתוך המעיל וחושבת על כיס. | frida,baby,coat | medium shot of Frida standing in the open grey coat, the baby wrapped inside against her heart on the satin lining | Slow push-in. She closes the coat side over the baby, opens it again, touches the lining over her heart, and speaks as she understands | 29
-- רוזי: אף אחד לא יידע. | rozi | close-up of Rozi, whispering | Static camera. She looks at the closed coat, then up, and whispers | 30 | new
-- פרידה מתגעגעת לשרה. | frida,baby,coat | medium close-up of Frida looking toward the window, the baby asleep inside the coat | Static camera. She looks out of the window, speaks, lays her cheek on the baby's bonnet | 31
-- רוזי מרגיעה אותה. | rozi | medium close-up of Rozi threading a needle | Static camera. She threads the needle, speaks without fully believing it, looks up | 32
-- פרידה: אין רכבת בלי אישור. | frida,coat | medium close-up of Frida sitting down with the coat on her knees, lining open | Slow push-in. She smooths the lining with her palm while speaking, stops at the last word | 33
+04 | הטבעת והשרשרת
+= אותו בוקר, ליד החלון | LOC_kitchen_v1 | warm morning window light, slightly softer and lower | אור בוקר חם מהחלון, מעט רך יותר
+- פרידה מתגעגעת לשרה. | frida,baby | medium close-up of Frida standing by the window with the baby on her shoulder, the dark-green dress, no coat | Static camera. She looks out of the window, speaks, lays her cheek on the baby's bonnet | 31
+- רוזי מרגיעה אותה. | rozi | medium close-up of Rozi folding a small shirt from her pillowcase | Static camera. She folds the shirt, speaks without fully believing it, looks up | 32
+- פרידה: אין רכבת בלי אישור. | frida | medium close-up of Frida folding a tiny cream baby blanket beside the open suitcase | Slow push-in. She smooths the blanket with her palm while speaking, stops at the last word | 33
 - פרידה נוגעת בשרשרת שעל צוואר התינוקת. רוזי שואלת על זלמן. | frida,baby,neck | insert close-up: Frida's fingertips touching the small gold flower pendant on the baby's chest, back side hidden | Macro slow push-in. The pendant rises and falls with the baby's breath, gold light slides over the flower | o34
 - פרידה מספרת על המכתב. | frida,baby | close-up of Frida looking down at the pendant, eyes shining | Static camera. She speaks quietly, tries to smile on the last words | 35
 = פלאשבק: חורף, לאור מנורה | LOC_kitchen_v1 | warm amber oil-lamp light in a dark winter night, gold sparks, snow outside the window | אור ענבר של מנורת נפט בליל חורף, ניצוצות זהב
@@ -15,4 +13,4 @@
 - התליון בתקריב. | neck | macro of the small oval gold pendant turning on its chain above the table, only the flower side visible | The pendant turns slowly left and right without showing its back, lamp light glides over the engraved flower and leaf | o40b
 - פרידה: שתחיה. | frida | close-up of Frida, a tear and a smile | Very slow push-in. She says the name, then speaks almost as a prayer | 41
 = חזרה לבוקר | LOC_kitchen_v1 | warm morning window light | אור בוקר חם
-- פרידה תופרת את הכיס. התינוקת ישנה. | frida,rozi,baby,coat | wide shot: Frida sewing the dark lining with needle and thread, Rozi on the right holding the coat open, the baby asleep in the cradle by the window | Slow dolly out. The needle goes in and out, Rozi holds the cloth, the baby breathes in her sleep |
+- רוזי משתתקת ומביטה במעיל שעל הכיסא. פרידה רואה לאן היא מביטה. | frida,rozi,baby,coat | medium wide shot of the quiet kitchen: the big grey coat hangs on the chair by the door in the foreground, Frida with the baby on her lap on the left and Rozi on the right at the table behind it | Very slow push-in past the coat toward the two women. Rozi stops folding and looks at the coat; Frida notices and slowly turns her eyes to it too. They do not speak. Nobody touches the coat. Sound: a clock, a spoon tapping once, a bird outside | 

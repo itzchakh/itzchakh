@@ -46,6 +46,7 @@ def rows(path):
 CAST = {r[0]: dict(he=r[1], en=r[2], ref=None if r[3] == "-" else r[3], side=r[4], look=r[5], voice=r[6]) for r in rows(HERE / "cast.txt")}
 LINES = {int(r["line_id"][1:]): r for r in csv.DictReader(open(ROOT / "timeline" / "timeline.csv", encoding="utf-8-sig"))}
 SPLITS = {int(a): b for a, b in rows(HERE / "splits.txt")}
+DROPPED = {r[0] for r in rows(HERE / "dropped.txt")}  # recorded, but no longer in the film
 CUTS = {int(k): v for k, v in json.loads((HERE / "split_times.json").read_text()).items()}
 
 
@@ -107,7 +108,7 @@ def load():
             s["last"] = f"{nxt['id']}_first" if nxt else f"{s['id']}_last"
         chapters.append(dict(num=num, title=title, scenes=scenes, shots=shots))
     used = sorted((p["n"], p["half"]) for c in chapters for s in c["shots"] for p in s["lines"])
-    want = sorted((n, h) for n in LINES for h in (("a", "b") if n in SPLITS else ("",)))
+    want = sorted((n, h) for n in LINES for h in (("a", "b") if n in SPLITS else ("",)) if f"{n}{h}" not in DROPPED)
     assert used == want, (set(want) ^ set(used), [u for u in used if used.count(u) > 1])
     return chapters
 
@@ -144,8 +145,11 @@ def batches(chapters):
             out.append(dict(chapter=c["num"], title=c["title"], part=p, parts=len(cuts), scenes=c["scenes"], shots=shots[i:j], all={s["id"]: s for s in shots}))
             i = j
     # chapter 00 is the cold open: batch 0, so every later batch keeps its number
-    for n, b in enumerate(out, 0 if out[0]["chapter"] == "00" else 1):
-        b["n"] = n
+    taken, n = {int(p.stem) for p in (HERE / "extra").glob("*.txt")}, 0 if out[0]["chapter"] == "00" else 1
+    for b in out:
+        while n in taken:  # a number that was already sent as a later batch stays with it
+            n += 1
+        b["n"], n = n, n + 1
     return out
 
 

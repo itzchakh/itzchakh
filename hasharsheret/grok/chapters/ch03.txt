@@ -10,5 +10,3 @@
 - פרידה תופסת את המילים "מקום נופש". | frida | close-up of Frida, spoon stopped in the air | Static camera. The spoon stops, she repeats the words slowly | 22
 - רוזי מספרת על החכה. | rozi | medium close-up of Rozi smiling sadly | Static camera. She smiles, speaks, and the smile fades at the end | 23
 - ומה אמרת לו? שייקח. | frida,rozi | two-shot across the table, the empty bowl between them | Static camera. Frida asks softly; Rozi answers, opens her hands, looks down | 24 25
-- התינוקת דופקת בכפית. רוזי מסתכלת על המעיל. | rozi,baby,coat | medium shot: Rozi on the right looking toward the grey coat on the chair, the baby tapping a spoon on the table in the foreground | Rack focus from the tapping spoon to Rozi. She looks at the coat for a moment, then asks | 26
-- זה המעיל שלי. שאלתי אם את לוקחת אותו לה. | frida,rozi,baby | two-shot, Frida and Rozi looking straight at each other, the baby between them | Static camera. Frida answers lightly; Rozi answers slowly and seriously, and looks at the baby. Frida's smile stops | 27 28
